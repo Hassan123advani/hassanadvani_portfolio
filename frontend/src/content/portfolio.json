@@ -442,7 +442,7 @@
       "level": "Advanced",
       "featured": true,
       "status": "published",
-      "order": 4
+      "order": 5
     },
     {
       "title": "GU TECH LMS Portal",
@@ -465,7 +465,7 @@
       "level": "Advanced",
       "featured": true,
       "status": "published",
-      "order": 5
+      "order": 6
     },
     {
       "title": "Periodic Table",
@@ -492,7 +492,7 @@
       "level": "Beginner",
       "featured": false,
       "status": "published",
-      "order": 6
+      "order": 7
     },
     {
       "title": "Simple Calculator",
@@ -520,7 +520,29 @@
       "level": "Beginner",
       "featured": false,
       "status": "published",
-      "order": 7
+      "order": 8
+    },
+    {
+      "title": "Souqly",
+      "slug": "souqly",
+      "summary": "A full-stack multi-vendor marketplace for independent shops, buyers and sellers.",
+      "description": "<p>Souqly is a production-style multi-vendor marketplace built around the idea of “Every shop, one souq.” It brings independent stores, products and shopping journeys into one responsive marketplace.</p><h3>What it includes</h3><ul><li>Buyer shopping with categories, search, product pages and local cart</li><li>Seller onboarding and a dedicated Seller Center</li><li>Storefronts, inventory, order management and seller tools</li><li>Cash on delivery, order tracking, notifications and account flows</li><li>English, Urdu and Arabic language support</li></ul><h3>What I practised</h3><p>Building a monorepo with React, TypeScript and a server API, structuring a full marketplace domain, implementing authentication and role-based experiences, and preparing the app for Vercel deployment.</p>",
+      "coverImage": null,
+      "images": [],
+      "techStack": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "githubUrl": "https://github.com/Hassan123advani/souqly",
+      "liveUrl": "https://souqly-pi-ruby.vercel.app",
+      "category": "E-commerce",
+      "level": "Advanced",
+      "featured": true,
+      "status": "published",
+      "order": 4
     }
   ],
   "certificates": [
