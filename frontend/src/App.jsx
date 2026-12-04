@@ -14,6 +14,9 @@ const Certificates = lazy(() => import('./pages/Certificates.jsx'));
 const Github = lazy(() => import('./pages/Github.jsx'));
 const Services = lazy(() => import('./pages/Services.jsx'));
 const Contact = lazy(() => import('./pages/Contact.jsx'));
+const Skills = lazy(() => import('./pages/Skills.jsx'));
+const Journey = lazy(() => import('./pages/Journey.jsx'));
+const Resume = lazy(() => import('./pages/Resume.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 // The admin bundle is split out and only downloaded when its route is visited.
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
@@ -43,6 +46,10 @@ export default function App() {
           <Route path="github" element={<Github />} />
           <Route path="services" element={<Services />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="skills" element={<Skills />} />
+          <Route path="journey" element={<Journey />} />
+          <Route path="experience" element={<Navigate to="/journey" replace />} />
+          <Route path="resume" element={<Resume />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

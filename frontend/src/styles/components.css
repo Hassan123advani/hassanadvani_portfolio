@@ -640,7 +640,7 @@
   font-weight: 650;
   font-size: clamp(2.2rem, 7vw, 5.6rem);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   text-decoration: none;
 }
 
@@ -934,7 +934,7 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 
 .project-card__body {

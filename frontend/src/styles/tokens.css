@@ -93,7 +93,7 @@
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-lg: 1.2rem;
-  --fs-hero: clamp(3.2rem, 8vw, 6rem);
+  --fs-hero: clamp(3.2rem, 7vw, 5.6rem);
 
   /* spacing scale */
   --space-1: 4px;

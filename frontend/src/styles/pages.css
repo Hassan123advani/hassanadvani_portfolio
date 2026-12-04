@@ -71,8 +71,8 @@
 
 .hero__title {
   font-size: var(--fs-hero);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 1;
+  letter-spacing: -0.02em;
   font-weight: 700;
   margin: 0 0 20px;
 }
@@ -379,7 +379,7 @@
   font-weight: 700;
   font-size: clamp(2.4rem, 5vw, 3.6rem);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 
 .stat dt {
@@ -504,7 +504,7 @@
 .page-title {
   font-size: clamp(2.6rem, 7vw, 5.4rem);
   line-height: 0.98;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   font-weight: 700;
   margin: 0 0 20px;
   max-width: 15ch;
@@ -736,7 +736,7 @@
 
 .article__title {
   font-size: clamp(2.3rem, 5.6vw, 4rem);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   line-height: 1.02;
 }
 
@@ -1033,5 +1033,136 @@
 @media (max-width: 860px) {
   .about-teaser .section-head {
     position: static;
+  }
+}
+
+/* ============ Skills / Journey / Resume (redesign v2) ============ */
+.tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin-top: 28px;
+}
+
+.tech-pills .chip {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--accent-line);
+  background:
+    radial-gradient(ellipse 60% 120% at 100% 0%, var(--glow-1), transparent 70%),
+    var(--surface);
+}
+
+.cta-band .h3,
+.cta-band .hero__actions {
+  margin: 0;
+}
+
+.resume-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.resume-head .page-title {
+  max-width: none;
+  font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+}
+
+.resume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.resume__side,
+.resume__main {
+  display: grid;
+  gap: 20px;
+}
+
+.resume__side {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
+}
+
+.resume .card {
+  padding: 24px;
+}
+
+.resume .card p:last-child {
+  margin-bottom: 0;
+}
+
+.resume__list,
+.resume__entries {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.resume__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.resume__list a {
+  text-decoration: none;
+}
+
+.resume__list a:hover {
+  color: var(--accent-text);
+}
+
+.resume__entries li {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resume__entries li:last-child {
+  border-bottom: 0;
+}
+
+.resume__entries a {
+  text-decoration: none;
+}
+
+.resume__pdf {
+  width: 100%;
+  height: min(1100px, 85vh);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+@media (max-width: 860px) {
+  .resume {
+    grid-template-columns: 1fr;
+  }
+  .resume__side {
+    position: static;
+  }
+  .resume__pdf {
+    height: 70vh;
   }
 }

@@ -250,7 +250,7 @@ a.w-badge:hover {
   margin: 0 0 18px;
   font-size: clamp(2.6rem, 8vw, 5.6rem);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 
 .w-hero__title em {

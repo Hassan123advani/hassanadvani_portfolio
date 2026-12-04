@@ -6,7 +6,7 @@ import { escapeHtml } from '../utils/text.js';
 import { isPublic } from './public.js';
 
 const r = Router();
-const STATIC = ['/', '/about', '/projects', '/writing', '/certificates', '/github', '/services', '/contact'];
+const STATIC = ['/', '/about', '/projects', '/writing', '/certificates', '/github', '/services', '/contact', '/skills', '/journey', '/resume'];
 
 /** Public pages only. Admin routes are deliberately never listed. */
 r.get('/sitemap.xml', async (_req, res) => {
