@@ -6,6 +6,7 @@ import { CardSkeletons, EmptyState, ErrorState } from '../components/ui/States.j
 import { useApi } from '../hooks/useApi.js';
 import { loaders } from '../content/data.js';
 import { timeAgo } from '../lib/format.js';
+import GithubStats from '../components/content/GithubStats.jsx';
 
 const SORTS = { updated: 'Recently updated', stars: 'Most stars', name: 'Name' };
 
@@ -56,6 +57,7 @@ export default function Github() {
       </section>
       <section className="section section--flush">
         <div className="container">
+          {data && <GithubStats data={data} />}
           {data && (
             <div className="toolbar">
               <div className="filters" role="toolbar" aria-label="Filter by language">

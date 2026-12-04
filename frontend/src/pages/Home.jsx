@@ -8,6 +8,7 @@ import ProjectCard from '../components/content/ProjectCard.jsx';
 import PostCard from '../components/content/PostCard.jsx';
 import CertificateCard from '../components/content/CertificateCard.jsx';
 import VideoSection from '../components/content/VideoSection.jsx';
+import GithubStats from '../components/content/GithubStats.jsx';
 import { SkillGroups, EducationTimeline, Testimonials } from '../components/content/ProfileBlocks.jsx';
 import { useSite } from '../context/SiteContext.jsx';
 import { useApi } from '../hooks/useApi.js';
@@ -18,9 +19,12 @@ import { ROLES, TECH } from '../content/identity.js';
 
 function Hero() {
   const { profile } = useSite();
+  // Show “Hassan / Advani” like the design; any leading names stay in the h1 for screen readers & SEO.
   const words = profile.name.split(' ').filter(Boolean);
   const last = words.length > 1 ? words.pop() : '';
-  const firstLine = words.join(' ');
+  const shortIdx = profile.shortName ? words.indexOf(profile.shortName) : -1;
+  const hidden = shortIdx > 0 ? words.slice(0, shortIdx).join(' ') : '';
+  const firstLine = shortIdx > 0 ? words.slice(shortIdx).join(' ') : words.join(' ');
   const current = profile.education.find((e) => /progress/i.test(e.status)) || profile.education[0];
   const study = current ? `${current.credential?.match(/\((\w+)\)/)?.[1] || current.credential} · ${current.institution}` : '';
   const socials = profile.socials || [];
@@ -40,6 +44,7 @@ function Hero() {
             {profile.availability}
           </p>
           <h1 className="hero__title" id="hero-title">
+            {hidden && <span className="sr-only">{hidden} </span>}
             <span className="hero__line">{firstLine}</span>
             {last && <span className="hero__line hero__line--grad">{last}</span>}
           </h1>
@@ -253,6 +258,7 @@ function GithubPreview() {
             </Link>
           }
         />
+        {data && <GithubStats data={data} />}
         {loading && <CardSkeletons count={3} className="repo-grid" />}
         {error && <ErrorState title="GitHub is taking a break" error={{ message: 'Repositories could not be loaded right now.' }} />}
         {!loading && !error && repos.length === 0 && (
