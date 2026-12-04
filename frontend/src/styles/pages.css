@@ -1133,10 +1133,14 @@
 }
 
 .resume__entries li {
-  display: grid;
-  gap: 2px;
+  display: block;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
+}
+
+.resume__entries .mono {
+  display: block;
+  margin-top: 4px;
 }
 
 .resume__entries li:last-child {
@@ -1220,4 +1224,23 @@
 .project-features {
   padding: 24px;
   margin-bottom: 32px;
+}
+
+/* Mobile: long filter rows scroll sideways instead of stacking many lines */
+@media (max-width: 600px) {
+  .page-hero .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) 8px;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .page-hero .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .page-hero .filters .filter {
+    flex: none;
+    scroll-snap-align: start;
+  }
 }
