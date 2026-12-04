@@ -1601,7 +1601,7 @@ a.a-stat:hover {
 .chip--warn {
   color: var(--amber);
   border-color: transparent;
-  background: rgba(255, 179, 92, 0.12);
+  background: var(--glow-2);
 }
 
 .badge--resolved {
@@ -1743,7 +1743,7 @@ a.a-stat:hover {
 }
 
 :root[data-theme='light'] .wa-bar span {
-  background: #7ea800;
+  background: var(--accent-2);
 }
 
 .wa-bar.is-hover span,
@@ -1752,7 +1752,7 @@ a.a-stat:hover {
 }
 
 :root[data-theme='light'] .wa-bar.is-hover span {
-  background: #4b6500;
+  background: var(--accent);
 }
 
 .wa-bar:focus-visible {

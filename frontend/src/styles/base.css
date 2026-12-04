@@ -21,6 +21,24 @@ body {
   overflow-x: hidden;
 }
 
+/* Soft violet glows behind every page (the hero adds its own, stronger pair) */
+.site {
+  position: relative;
+  isolation: isolate;
+}
+
+.site::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 900px;
+  background:
+    radial-gradient(ellipse 40% 50% at 95% 0%, var(--glow-1), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 0% 60%, var(--glow-2), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
 body.nav-open {
   overflow: hidden;
 }
@@ -64,9 +82,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
@@ -75,7 +93,10 @@ h1 em,
 h2 em,
 .page-title em {
   font-style: normal;
-  color: var(--accent-text);
+  background: var(--text-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 p {
@@ -92,6 +113,15 @@ ol {
 ::selection {
   background: var(--accent);
   color: var(--accent-ink);
+}
+
+/* Touch targets: every interactive control is at least 44px on touch screens */
+@media (pointer: coarse) {
+  .chip--btn,
+  .filter,
+  .link-arrow {
+    min-height: var(--touch);
+  }
 }
 
 :focus-visible {
