@@ -60,7 +60,8 @@ export default function Projects() {
               </label>
             )}
           </div>
-          {techs.length > 0 && (
+          {/* Always rendered (just “All” while loading) so the grid below doesn't jump */}
+          {(
             <div className="filters" role="toolbar" aria-label="Filter projects by technology">
               <button type="button" className={`filter ${!tech ? 'is-active' : ''}`} aria-pressed={!tech} onClick={() => update({ tech: '' })}>
                 All
@@ -76,9 +77,9 @@ export default function Projects() {
       </section>
       <section className="section section--flush">
         <div className="container">
-          {!loading && !error && (
+          {!error && (
             <p className="results-line muted small" aria-live="polite">
-              {list.length} of {all.length} project{all.length === 1 ? '' : 's'}
+              {loading ? 'Loading projects…' : `${list.length} of ${all.length} project${all.length === 1 ? '' : 's'}`}
               {filtered && (
                 <button type="button" className="btn btn--text btn--sm" onClick={() => setParams({}, { replace: true })}>
                   Clear filters
@@ -97,7 +98,7 @@ export default function Projects() {
           {list.length > 0 && (
             <div className="projects-grid">
               {list.map((p, i) => (
-                <ProjectCard key={p.id || p.slug} project={p} index={i} />
+                <ProjectCard key={p.id || p.slug} project={p} index={i} priority={i === 0} />
               ))}
             </div>
           )}

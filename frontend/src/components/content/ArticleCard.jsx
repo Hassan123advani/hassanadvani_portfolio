@@ -11,10 +11,11 @@ export function ArticleCover({ post, w, h, eager = false, showLabel = true }) {
     return (
       <img
         src={cdn(post.coverImage.url, { w, h })}
-        srcSet={`${cdn(post.coverImage.url, { w: Math.round(w / 2), h: Math.round(h / 2) })} ${Math.round(w / 2)}w, ${cdn(post.coverImage.url, { w, h })} ${w}w`}
+        srcSet={[0.5, 0.7, 1].map((k) => `${cdn(post.coverImage.url, { w: Math.round(w * k), h: Math.round(h * k) })} ${Math.round(w * k)}w`).join(', ')}
         sizes={`(max-width: 760px) 100vw, ${w}px`}
         alt={post.coverImage.alt || ''}
         loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
         decoding="async"
       />
     );

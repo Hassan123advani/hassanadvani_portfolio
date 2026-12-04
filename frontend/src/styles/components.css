@@ -2305,3 +2305,9 @@ main:focus {
     grid-column: 1 / -1;
   }
 }
+
+/* Keep the footer below the fold while a lazy page chunk loads (prevents layout shift) */
+#main {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+}

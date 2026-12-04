@@ -18,6 +18,8 @@ export function ProjectVisual({ project, eager = false }) {
         src={cdn(cover, { w: 900, h: 600 })}
         alt={project.coverImage?.alt || `${project.title} preview`}
         loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding="async"
       />
     );
   }
@@ -35,11 +37,11 @@ export function ProjectVisual({ project, eager = false }) {
   );
 }
 
-export default function ProjectCard({ project, index = 0, large = false }) {
+export default function ProjectCard({ project, index = 0, large = false, priority = false }) {
   return (
     <Reveal as="article" className={`project-card ${large ? 'project-card--large' : ''}`} delay={(index % 3) * 80}>
       <Link to={`/projects/${project.slug}`} className="project-card__visual" aria-label={`${project.title} — case study`}>
-        <ProjectVisual project={project} />
+        <ProjectVisual project={project} eager={priority} />
         <span className="project-card__index mono">{String(index + 1).padStart(2, '0')}</span>
       </Link>
       <div className="project-card__body">
