@@ -41,7 +41,7 @@ export default function Github() {
           </div>
           {profile && (
             <Reveal as="a" className="gh-profile" href={profile.url} target="_blank" rel="noopener noreferrer">
-              <img src={profile.avatarUrl} alt="" width="56" height="56" />
+              <img src={profile.avatarUrl} alt="" width="56" height="56" loading="lazy" />
               <span>
                 <strong>{profile.name || profile.login}</strong>
                 <span className="mono muted">@{profile.login}</span>

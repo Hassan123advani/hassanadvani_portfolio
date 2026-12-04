@@ -8,7 +8,7 @@ import ArticleCard, { ArticleCover } from '../components/content/ArticleCard.jsx
 import Newsletter from '../components/content/Newsletter.jsx';
 import { loaders } from '../content/data.js';
 import { useSite } from '../context/SiteContext.jsx';
-import { formatDate, slugify } from '../lib/format.js';
+import { cdn, formatDate, slugify } from '../lib/format.js';
 import { articlePath, mergeCategories } from '../lib/writing.js';
 import '../styles/writing.css';
 
@@ -48,7 +48,7 @@ function Featured({ post }) {
         {(post.subtitle || post.excerpt) && <p className="w-featured__excerpt">{post.subtitle || post.excerpt}</p>}
         <div className="w-featured__foot">
           <div className="w-author">
-            {profile.avatar?.url ? <img src={profile.avatar.url} alt="" width="40" height="40" /> : <span className="w-author__dot" />}
+            {profile.avatar?.url ? <img src={cdn(profile.avatar.url, { w: 128, h: 128 })} alt="" width="40" height="40" /> : <span className="w-author__dot" />}
             <span>
               <strong>{post.author || profile.name}</strong>
               <span className="w-meta">

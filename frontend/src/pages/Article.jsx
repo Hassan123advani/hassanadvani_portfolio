@@ -184,7 +184,7 @@ export function ArticleView({ post, preview = false, related = [], prev = null, 
         {(post.subtitle || post.excerpt) && <p className="w-article__dek">{post.subtitle || post.excerpt}</p>}
         <div className="w-article__byline">
           <div className="w-author">
-            {profile.avatar?.url ? <img src={profile.avatar.url} alt="" width="44" height="44" /> : <span className="w-author__dot" />}
+            {profile.avatar?.url ? <img src={cdn(profile.avatar.url, { w: 128, h: 128 })} alt="" width="44" height="44" /> : <span className="w-author__dot" />}
             <span>
               <strong>{author}</strong>
               <span className="muted small">{profile.headline}</span>
@@ -271,7 +271,7 @@ export function ArticleView({ post, preview = false, related = [], prev = null, 
           )}
 
           <aside className="w-authorbox" aria-label="About the author">
-            {profile.avatar?.url ? <img src={profile.avatar.url} alt="" width="64" height="64" loading="lazy" /> : <span className="w-author__dot w-author__dot--lg" />}
+            {profile.avatar?.url ? <img src={cdn(profile.avatar.url, { w: 128, h: 128 })} alt="" width="64" height="64" loading="lazy" /> : <span className="w-author__dot w-author__dot--lg" />}
             <div>
               <p className="w-label">Written by</p>
               <p className="w-authorbox__name">{author}</p>

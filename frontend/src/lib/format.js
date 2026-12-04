@@ -63,7 +63,11 @@ export function youtubeId(input = '') {
 }
 
 /** Cloudinary on-the-fly resize for delivery URLs; leaves other URLs untouched. */
+// Bundled images under /assets/ ship a .webp twin (generated in redesign v2); the originals stay for old links.
+const LOCAL_RASTER = /^\/assets\/[\w\-./ ]+\.(png|jpe?g)$/i;
+
 export function cdn(url, { w, h, crop = 'fill' } = {}) {
+  if (url && LOCAL_RASTER.test(url)) return url.replace(/\.(png|jpe?g)$/i, '.webp');
   if (!url || !url.includes('res.cloudinary.com') || !url.includes('/upload/')) return url;
   const t = ['f_auto', 'q_auto', w && `w_${w}`, h && `h_${h}`, (w || h) && `c_${crop}`].filter(Boolean).join(',');
   return url.replace('/upload/', `/upload/${t}/`);
