@@ -87,10 +87,8 @@ export default function ProjectEditor() {
               </div>
               <TextField
                 label="Key features"
-                value={(item.features || []).join('
-')}
-                onChange={(v) => set('features')(v.split('
-'))}
+                value={(item.features || []).join('\n')}
+                onChange={(v) => set('features')(v.split('\n'))}
                 multiline
                 rows={5}
                 hint="One feature per line (up to 20). Shown as a checklist on the project page."
