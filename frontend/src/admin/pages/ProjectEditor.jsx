@@ -20,6 +20,7 @@ const BLANK = {
   coverImage: null,
   images: [],
   techStack: [],
+  features: [],
   githubUrl: '',
   liveUrl: '',
   category: '',
@@ -84,6 +85,16 @@ export default function ProjectEditor() {
                 <span className="field__label">Case study / description</span>
                 <RichEditor key={ed.id || 'new'} value={item.description} onChange={set('description')} folder="projects" placeholder="What does it do? What did you learn? How was it built?" />
               </div>
+              <TextField
+                label="Key features"
+                value={(item.features || []).join('
+')}
+                onChange={(v) => set('features')(v.split('
+'))}
+                multiline
+                rows={5}
+                hint="One feature per line (up to 20). Shown as a checklist on the project page."
+              />
               <GalleryField label="Screenshots" folder="projects" value={item.images} onChange={set('images')} />
             </>
           )}

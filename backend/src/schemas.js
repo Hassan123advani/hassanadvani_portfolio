@@ -61,6 +61,11 @@ export const projectSchema = z.object({
   coverImage: mediaRef.nullable().default(null),
   images: z.array(mediaRef).max(30).default([]),
   techStack: z.array(str(40, 1)).max(30).default([]),
+  // Added in redesign v2: optional bullet list shown on the project page. Blank lines are dropped.
+  features: z.preprocess(
+    (v) => (v === undefined || v === null ? [] : Array.isArray(v) ? v.map((x) => (typeof x === 'string' ? x.trim() : x)).filter(Boolean) : v),
+    z.array(str(200, 1)).max(20),
+  ),
   githubUrl: optUrl,
   liveUrl: optUrl.or(z.string().regex(/^\/demos\/[\w-]+\/?(index\.html)?$/)),
   category: optStr(100),

@@ -35,6 +35,7 @@ export default function ProjectDetail() {
   if (!data?.item) return <NotFound what="project" />;
 
   const { item: p, prev, next } = data;
+  const features = (p.features || []).filter(Boolean);
   const gallery = (p.images || []).map((img) => ({ ...img, title: img.caption || img.alt || p.title }));
 
   return (
@@ -52,12 +53,12 @@ export default function ProjectDetail() {
             <div className="hero__actions">
               {p.liveUrl && (
                 <a className="btn btn--primary" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
-                  Open live demo <Icon name="arrow" size={16} />
+                  Live Demo <Icon name="arrow" size={16} />
                 </a>
               )}
               {p.githubUrl && (
                 <a className="btn btn--ghost" href={p.githubUrl} target="_blank" rel="noopener noreferrer">
-                  <Icon name="github" size={16} /> View the code
+                  <Icon name="github" size={16} /> GitHub
                 </a>
               )}
             </div>
@@ -102,7 +103,21 @@ export default function ProjectDetail() {
                 )}
               </dl>
             </aside>
-            <div className="prose" dangerouslySetInnerHTML={{ __html: safeHtml(p.description || `<p>${p.summary || ''}</p>`) }} />
+            <div>
+              {features.length > 0 && (
+                <Reveal className="card project-features">
+                  <h2 className="h4">Key features</h2>
+                  <ul className="checklist">
+                    {features.map((f) => (
+                      <li key={f}>
+                        <Icon name="check" size={16} /> {f}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              )}
+              <div className="prose" dangerouslySetInnerHTML={{ __html: safeHtml(p.description || `<p>${p.summary || ''}</p>`) }} />
+            </div>
           </div>
         </section>
 
