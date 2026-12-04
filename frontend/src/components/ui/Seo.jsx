@@ -10,7 +10,8 @@ export default function Seo({ title, description, image, type = 'website', noind
   const { pathname } = useLocation();
   const fullTitle = title ? (seo.titleTemplate || '%s').replace('%s', title) : seo.defaultTitle;
   const desc = description || seo.description;
-  const img = abs(image || seo.ogImage?.url);
+  // Fallback share image until one is set in Admin → SEO.
+  const img = abs(image || seo.ogImage?.url || '/assets/profile.jpeg');
   const url = `${SITE_URL}${pathname}`;
 
   return (
@@ -24,6 +25,8 @@ export default function Seo({ title, description, image, type = 'website', noind
       <meta property="og:description" content={desc} />
       <meta property="og:url" content={url} />
       {img && <meta property="og:image" content={img} />}
+      {img && <meta name="twitter:image" content={img} />}
+      <meta property="og:site_name" content={seo.defaultTitle} />
       <meta name="twitter:card" content={img ? 'summary_large_image' : 'summary'} />
       {seo.twitterHandle && <meta name="twitter:site" content={seo.twitterHandle} />}
       {children}

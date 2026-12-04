@@ -24,7 +24,7 @@
   --accent-soft: rgba(124, 58, 237, 0.14);
   --accent-line: rgba(139, 92, 246, 0.38);
   --accent-glow: rgba(124, 58, 237, 0.55);
-  --accent-grad: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+  --accent-grad: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
   --text-grad: linear-gradient(100deg, #c084fc 0%, #a78bfa 45%, #818cf8 100%);
   --glow-1: rgba(124, 58, 237, 0.35);
   --glow-2: rgba(79, 70, 229, 0.18);
