@@ -13,88 +13,111 @@ import { useSite } from '../context/SiteContext.jsx';
 import { useApi } from '../hooks/useApi.js';
 import { loaders, localCertificates, localProjects } from '../content/data.js';
 import { cdn, timeAgo } from '../lib/format.js';
+import TypingText from '../components/ui/TypingText.jsx';
+import { ROLES, TECH } from '../content/identity.js';
 
 function Hero() {
   const { profile } = useSite();
-  const [first, ...rest] = profile.name.split(' ');
-  const last = rest.pop() || '';
-  const middle = rest.join(' ');
-  const skills = profile.skills.flatMap((g) => g.items.map((i) => i.name.toLowerCase())).slice(0, 6);
+  const words = profile.name.split(' ').filter(Boolean);
+  const last = words.length > 1 ? words.pop() : '';
+  const firstLine = words.join(' ');
   const current = profile.education.find((e) => /progress/i.test(e.status)) || profile.education[0];
+  const study = current ? `${current.credential?.match(/\((\w+)\)/)?.[1] || current.credential} · ${current.institution}` : '';
+  const socials = profile.socials || [];
+  const stack = profile.skills.flatMap((g) => g.items.map((i) => i.name)).slice(0, 3);
+  const photo = profile.avatar?.url;
+  const q = (v) => `"${v}"`;
 
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero__grid-bg" aria-hidden="true" />
+      <div className="hero__glow" aria-hidden="true" />
       <div className="container hero__grid">
         <div className="hero__copy">
-          <p className="hero__status">
-            <span className="pulse" aria-hidden="true" />
-            {current ? `Currently studying ${current.credential?.match(/\((\w+)\)/)?.[1] || current.credential} · ${current.institution}` : profile.availability}
+          <p className="hero__badge">
+            <span className="hero__badge-code" aria-hidden="true">
+              &lt;/&gt;
+            </span>{' '}
+            {profile.availability}
           </p>
           <h1 className="hero__title" id="hero-title">
-            <span className="hero__line">{[first, middle].filter(Boolean).join(' ')}</span>
-            <span className="hero__line hero__line--accent">
-              {last}
-              <span className="hero__period">.</span>
-            </span>
+            <span className="hero__line">{firstLine}</span>
+            {last && <span className="hero__line hero__line--grad">{last}</span>}
           </h1>
-          <p className="hero__tagline">{profile.tagline}</p>
+          <p className="hero__role mono">
+            <span className="hero__prompt" aria-hidden="true">
+              &gt;
+            </span>{' '}
+            <TypingText phrases={ROLES} />
+          </p>
           <p className="hero__intro">{profile.intro}</p>
+          {profile.tagline && <p className="hero__tagline">{profile.tagline}</p>}
           <div className="hero__actions">
             <Link to="/projects" className="btn btn--primary">
-              Explore my work <Icon name="arrow" size={16} />
+              View Projects
             </Link>
             <Link to="/contact" className="btn btn--ghost">
-              Let’s talk
+              Contact Me
             </Link>
-            <a href={profile.resume?.url || '/resume.pdf'} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+            <a href={profile.resume?.url || '/resume.pdf'} className="btn btn--text" target="_blank" rel="noopener noreferrer">
               <Icon name="download" size={16} /> View Résumé
             </a>
           </div>
+          {socials.length > 0 && (
+            <ul className="hero__socials" aria-label="Find me online">
+              {socials.map((s) => (
+                <li key={s.url}>
+                  <a className="btn btn--soft" href={s.url} target={s.url.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           <ul className="hero__meta">
             <li>
               <Icon name="pin" size={15} /> {profile.location}
             </li>
-            <li>
-              <span className="dot-live" aria-hidden="true" /> {profile.availability}
-            </li>
+            {study && (
+              <li>
+                <span className="dot-live" aria-hidden="true" /> Currently studying {study}
+              </li>
+            )}
           </ul>
         </div>
 
         <div className="hero__visual">
-          <figure className="portrait">
-            <img src={cdn(profile.avatar?.url, { w: 720, h: 820 }) || '/assets/profile.jpeg'} alt={profile.avatar?.alt || profile.name} width="560" height="640" fetchpriority="high" />
-            <figcaption className="mono">
-              <span>{profile.location?.split(',')[0]?.toUpperCase()}</span>
-              <span>{new Date().getFullYear()}</span>
-            </figcaption>
+          <figure className="hero__photo">
+            {photo ? (
+              <img src={cdn(photo, { w: 720, h: 720 })} alt={profile.avatar?.alt || profile.name} width="420" height="420" fetchpriority="high" />
+            ) : (
+              <figcaption className="hero__photo-empty">[Add profile photo]</figcaption>
+            )}
           </figure>
-          <div className="console" aria-label="Quick facts">
-            <div className="console__bar" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <span className="mono">~/{(profile.shortName || first).toLowerCase()}</span>
-            </div>
-            <div className="console__body mono">
-              <p>
-                <b>$</b> whoami
-              </p>
-              <p className="console__out">{profile.headline.toLowerCase()}</p>
-              <p>
-                <b>$</b> ls skills/
-              </p>
-              <p className="console__out">{skills.join('  ')}</p>
-              <p>
-                <b>$</b> cat now.txt
-              </p>
-              <p className="console__out">
-                {profile.learning?.[0]?.title || 'learning every day'}
-                <span className="caret" aria-hidden="true" />
-              </p>
-            </div>
-          </div>
+          <pre className="code-card" aria-label="Quick facts as code">
+            <code>
+              <span className="tok-k">const</span> <span className="tok-v">{(profile.shortName || 'me').toLowerCase()}</span> = {'{'}
+              {'\n  '}role: <span className="tok-s">{q(ROLES[0])}</span>,
+              {'\n  '}stack: [{stack.map((s, i) => (
+                <span key={s}>
+                  <span className="tok-s">{q(s)}</span>
+                  {i < stack.length - 1 ? ', ' : ''}
+                </span>
+              ))}],
+              {'\n  '}learning: <span className="tok-s">{q(profile.learning?.[0]?.title || 'every day')}</span>,
+              {'\n  '}goal: <span className="tok-s">{q('Software Developer')}</span>
+              {'\n'}
+              {'};'}
+            </code>
+          </pre>
         </div>
+      </div>
+      <div className="container">
+        <p className="hero__tech">
+          <span className="hero__tech-label">Tech:</span>
+          {TECH.map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </p>
       </div>
     </section>
   );
