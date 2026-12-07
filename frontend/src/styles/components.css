@@ -406,25 +406,17 @@
   letter-spacing: -0.015em;
 }
 
-.brand__mark {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-grad);
-  color: var(--accent-ink);
-  box-shadow: var(--shadow-accent);
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0;
+.brand__logo {
+  display: inline-block;
+  white-space: nowrap;
   transition: transform var(--t) var(--ease);
 }
 
-.brand:hover .brand__mark {
-  transform: rotate(-8deg);
+.brand:hover .brand__logo {
+  transform: translateY(-1px);
 }
 
+.brand__tag,
 .brand__dot {
   color: var(--accent-text);
 }
@@ -613,7 +605,7 @@
 }
 
 @media (max-width: 420px) {
-  .brand__name {
+  .brand {
     font-size: 1rem;
   }
 }

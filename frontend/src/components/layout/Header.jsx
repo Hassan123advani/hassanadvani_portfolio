@@ -109,21 +109,14 @@ export default function Header() {
     return () => removeEventListener('keydown', onKey);
   }, [open]);
 
-  // “Muhammad Hassan Advani” → “HA”: initials of the short name + surname, as in the design.
-  const words = profile.name.split(' ').filter(Boolean);
-  const first = profile.shortName || words[0] || '';
-  const last = words.length > 1 ? words[words.length - 1] : '';
-  const initials = `${first[0] || ''}${last[0] || ''}`.toUpperCase();
-  const display = [first, last].filter(Boolean).join(' ');
-
   return (
     <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header__bar">
         <Link to="/" className="brand" aria-label={`${profile.name} — home`}>
-          <span className="brand__mark" aria-hidden="true">
-            {initials}
+          {/* Fixed brand mark: <MHA.dev/> (not derived from profile data). */}
+          <span className="brand__logo" aria-hidden="true">
+            <span className="brand__tag">&lt;</span>MHA<span className="brand__dot">.</span>dev<span className="brand__tag">/&gt;</span>
           </span>
-          <span className="brand__name">{display}</span>
         </Link>
 
         <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
