@@ -14,6 +14,7 @@ import { useSite } from '../context/SiteContext.jsx';
 import { useApi } from '../hooks/useApi.js';
 import { loaders, localCertificates, localProjects } from '../content/data.js';
 import { cdn, timeAgo } from '../lib/format.js';
+import { SITE_URL } from '../lib/config.js';
 import TypingText from '../components/ui/TypingText.jsx';
 import { ROLES, TECH } from '../content/identity.js';
 
@@ -360,11 +361,33 @@ function ServicesTeaser() {
   );
 }
 
+// Profile links that may appear in structured data: LinkedIn and GitHub only.
+const SAME_AS_HOSTS = /^https:\/\/(www\.)?(github\.com|linkedin\.com)\//i;
+
+function personJsonLd(profile) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.headline,
+    description: profile.intro,
+    email: profile.email ? `mailto:${profile.email.toLowerCase()}` : undefined,
+    address: profile.location ? { '@type': 'PostalAddress', addressLocality: profile.location } : undefined,
+    url: SITE_URL || undefined,
+    image: profile.avatar?.url ? (/^https?:/.test(profile.avatar.url) ? profile.avatar.url : `${SITE_URL}${profile.avatar.url}`) : undefined,
+    sameAs: (profile.socials || []).map((s) => s.url).filter((u) => SAME_AS_HOSTS.test(u || '')),
+  };
+  // `<` is escaped so profile text can never close the script element.
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 export default function Home() {
   const { profile } = useSite();
   return (
     <>
-      <Seo />
+      <Seo>
+        <script type="application/ld+json">{personJsonLd(profile)}</script>
+      </Seo>
       <Hero />
       <Marquee />
       <FeaturedWork />
