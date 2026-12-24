@@ -111,7 +111,7 @@ const SECTIONS = [
   },
 ];
 
-const VIDEO_PATH_HINT = 'Full https:// URL (e.g. Cloudinary) or a file shipped with the site, e.g. /video/intro-en.mp4';
+const VIDEO_PATH_HINT = 'Full https:// URL (e.g. Cloudinary) or a file shipped with the site, e.g. /video/intro-v2-en.mp4';
 
 function VideoEditor({ value, setValue }) {
   const v = value.video || {};
@@ -154,7 +154,7 @@ function VideoEditor({ value, setValue }) {
           {v.provider === 'file' && (
             <>
               <TextField label="Video URL / path" value={v.url} onChange={(x) => set({ url: x.trim() })} hint={VIDEO_PATH_HINT} />
-              <TextField label="Captions URL / path (.vtt)" value={v.captionsUrl} onChange={(x) => set({ captionsUrl: x.trim() })} hint="e.g. /video/intro-en.en.vtt" />
+              <TextField label="Captions URL / path (.vtt)" value={v.captionsUrl} onChange={(x) => set({ captionsUrl: x.trim() })} hint="e.g. /video/intro-v2-en.en.vtt" />
             </>
           )}
           <FormFields

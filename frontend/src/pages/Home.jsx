@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Seo from '../components/ui/Seo.jsx';
 import SectionHeading from '../components/ui/SectionHeading.jsx';
 import { CardSkeletons, EmptyState, ErrorState } from '../components/ui/States.jsx';
-import HeroLattice from '../components/content/HeroLattice.jsx';
+import Weave from '../components/ui/Weave.jsx';
 import TechBand from '../components/content/TechBand.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
 import { techUsage } from '../lib/projects.js';
@@ -28,7 +28,7 @@ function Hero() {
 
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <HeroLattice />
+      <Weave />
       <div className="container hero__grid">
         <h1 className="hero__title" id="hero-title">
           {start > 0 && <span className="sr-only">{words.slice(0, start).join(' ')} </span>}

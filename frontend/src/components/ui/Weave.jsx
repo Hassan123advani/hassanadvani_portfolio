@@ -1,22 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import Icon from '../ui/Icon.jsx';
-import { prefersReducedMotion } from '../../lib/motion.js';
+import { useEffect, useRef } from 'react';
+import PauseButton from './PauseButton.jsx';
+import { useMotionPause } from '../../hooks/useMotionPause.js';
 
 const GAP = 46;
 const REACH = 190;
 
 /**
- * The hero's moving background: the diamond weave of the tie in the portrait.
+ * Moving background for its parent element: the diamond weave of the tie in the portrait.
  * A slow wave runs through it and it parts around the pointer. It stops when off
  * screen or in a background tab, and the visitor can pause it.
  */
-export default function HeroLattice() {
+export default function Weave() {
   const ref = useRef(null);
-  const [paused, setPaused] = useState(prefersReducedMotion);
+  const [paused, toggle] = useMotionPause();
 
   useEffect(() => {
     const canvas = ref.current;
-    const hero = canvas.parentElement;
+    const host = canvas.parentElement;
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
     let w = 0;
@@ -94,8 +94,8 @@ export default function HeroLattice() {
     };
     const resize = () => {
       const dpr = Math.min(2, devicePixelRatio || 1);
-      w = hero.clientWidth;
-      h = hero.clientHeight;
+      w = host.clientWidth;
+      h = host.clientHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -112,14 +112,14 @@ export default function HeroLattice() {
     };
 
     const ro = new ResizeObserver(resize);
-    ro.observe(hero);
+    ro.observe(host);
     const io = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
       sync();
     });
-    io.observe(hero);
-    hero.addEventListener('pointermove', move, { passive: true });
-    hero.addEventListener('pointerleave', leave);
+    io.observe(host);
+    host.addEventListener('pointermove', move, { passive: true });
+    host.addEventListener('pointerleave', leave);
     document.addEventListener('visibilitychange', sync);
     resize();
     sync();
@@ -127,18 +127,16 @@ export default function HeroLattice() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
-      hero.removeEventListener('pointermove', move);
-      hero.removeEventListener('pointerleave', leave);
+      host.removeEventListener('pointermove', move);
+      host.removeEventListener('pointerleave', leave);
       document.removeEventListener('visibilitychange', sync);
     };
   }, [paused]);
 
   return (
     <>
-      <canvas ref={ref} className="hero__lattice" aria-hidden="true" />
-      <button type="button" className="hero__pause" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play background animation' : 'Pause background animation'}>
-        <Icon name={paused ? 'play' : 'pause'} size={16} />
-      </button>
+      <canvas ref={ref} className="weave" aria-hidden="true" />
+      <PauseButton paused={paused} onToggle={toggle} />
     </>
   );
 }

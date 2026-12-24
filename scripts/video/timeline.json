@@ -1,0 +1,349 @@
+{
+ "_note": "Scene starts in seconds. Intro scenes follow the pauses in the voice recordings; film scenes follow the beat (120 BPM). Voice and captions start after `lead`.",
+ "lead": 0.6,
+ "fps": 30,
+ "tech": [
+  [
+   "React",
+   "Next.js",
+   "Node.js",
+   "TypeScript"
+  ],
+  [
+   "Express",
+   "MongoDB",
+   "Firebase",
+   "Supabase"
+  ],
+  [
+   "JavaScript",
+   "HTML",
+   "CSS",
+   "Tailwind CSS"
+  ],
+  [
+   "Socket.io",
+   "PostgreSQL",
+   "Cloudinary",
+   "Vite"
+  ]
+ ],
+ "cuts": {
+  "film": {
+   "duration": 45,
+   "music": "audio/music-film.mp3",
+   "scenes": [
+    {
+     "type": "name",
+     "tone": "maroon",
+     "start": 0
+    },
+    {
+     "type": "statement",
+     "tone": "white",
+     "start": 4
+    },
+    {
+     "type": "person",
+     "tone": "navy",
+     "start": 8
+    },
+    {
+     "type": "fresh",
+     "tone": "maroon",
+     "start": 12
+    },
+    {
+     "type": "home",
+     "tone": "mist",
+     "start": 16
+    },
+    {
+     "type": "work",
+     "tone": "navy",
+     "start": 20
+    },
+    {
+     "type": "projects",
+     "tone": "mist",
+     "start": 24
+    },
+    {
+     "type": "tech",
+     "tone": "navy",
+     "start": 28
+    },
+    {
+     "type": "certs",
+     "tone": "mist",
+     "start": 30.5
+    },
+    {
+     "type": "themes",
+     "tone": "mist",
+     "start": 33
+    },
+    {
+     "type": "phones",
+     "tone": "white",
+     "start": 36.5
+    },
+    {
+     "type": "end",
+     "tone": "maroon",
+     "start": 40
+    }
+   ]
+  },
+  "intro-en": {
+   "scenes": [
+    {
+     "type": "name",
+     "tone": "maroon",
+     "start": 0
+    },
+    {
+     "type": "person",
+     "tone": "navy",
+     "start": 5.2
+    },
+    {
+     "type": "souqly",
+     "tone": "mist",
+     "start": 12.38
+    },
+    {
+     "type": "hamjamaat",
+     "tone": "navy",
+     "start": 20.68
+    },
+    {
+     "type": "more",
+     "tone": "white",
+     "start": 27.74
+    },
+    {
+     "type": "techCerts",
+     "tone": "navy",
+     "start": 35.05,
+     "second": 39.04
+    },
+    {
+     "type": "end",
+     "tone": "maroon",
+     "start": 41.28
+    }
+   ],
+   "duration": 48.2,
+   "music": "audio/music-intro.mp3",
+   "voice": "audio/voice-en.mp3",
+   "captions": [
+    [
+     0,
+     1.62,
+     "Hi, I'm Hassan."
+    ],
+    [
+     1.64,
+     4.6,
+     "I build web apps that people can open and use."
+    ],
+    [
+     4.7,
+     7.6,
+     "I'm a computer science student at GU Tech, Karachi."
+    ],
+    [
+     7.72,
+     11.7,
+     "Every project helps me turn what I learn in class into something practical."
+    ],
+    [
+     11.9,
+     16,
+     "This is Souqly, a marketplace where every shop gets its own store,"
+    ],
+    [
+     16.08,
+     18.3,
+     "in English, Urdu and Arabic."
+    ],
+    [
+     18.4,
+     20.05,
+     "I built it with a teammate."
+    ],
+    [
+     20.2,
+     23.5,
+     "Hamjamaat puts the whole BSCS degree in one place,"
+    ],
+    [
+     23.56,
+     27.1,
+     "with notes, quizzes, coding labs and an AI tutor."
+    ],
+    [
+     27.24,
+     30.64,
+     "And there's more: an online clothing store, a learning portal,"
+    ],
+    [
+     30.68,
+     34.4,
+     "a student task tracker, and small tools you can try in your browser."
+    ],
+    [
+     34.56,
+     38.4,
+     "I work with React, Next.js, Node and MongoDB,"
+    ],
+    [
+     38.44,
+     40.7,
+     "and I've earned nine Google certificates."
+    ],
+    [
+     40.8,
+     42.1,
+     "Have a project in mind?"
+    ],
+    [
+     42.16,
+     43.9,
+     "Write to me from the contact page."
+    ],
+    [
+     44,
+     45,
+     "Thank you for watching."
+    ]
+   ]
+  },
+  "intro-ur": {
+   "scenes": [
+    {
+     "type": "name",
+     "tone": "maroon",
+     "start": 0
+    },
+    {
+     "type": "person",
+     "tone": "navy",
+     "start": 6.95
+    },
+    {
+     "type": "souqly",
+     "tone": "mist",
+     "start": 14.71
+    },
+    {
+     "type": "hamjamaat",
+     "tone": "navy",
+     "start": 24.53
+    },
+    {
+     "type": "more",
+     "tone": "white",
+     "start": 31.77
+    },
+    {
+     "type": "techCerts",
+     "tone": "navy",
+     "start": 39.64,
+     "second": 44.19
+    },
+    {
+     "type": "end",
+     "tone": "maroon",
+     "start": 47.31
+    }
+   ],
+   "duration": 54.9,
+   "music": "audio/music-intro.mp3",
+   "voice": "audio/voice-ur.mp3",
+   "captions": [
+    [
+     0,
+     2.0,
+     "Assalam-o-Alaikum! I'm Hassan,"
+    ],
+    [
+     2.34,
+     5.76,
+     "and I build web apps that people can open and use."
+    ],
+    [
+     6.45,
+     9.3,
+     "I'm a computer science student at GU Tech, Karachi."
+    ],
+    [
+     9.88,
+     13.5,
+     "Every project helps me turn what I learn in class into something practical."
+    ],
+    [
+     14.21,
+     18.5,
+     "This is Souqly, an online market where every shop has its own store,"
+    ],
+    [
+     18.89,
+     20.9,
+     "in English, Urdu and Arabic."
+    ],
+    [
+     21.44,
+     23.5,
+     "I built it together with a teammate."
+    ],
+    [
+     24.03,
+     27.0,
+     "Hamjamaat has the whole BSCS degree in one place:"
+    ],
+    [
+     27.41,
+     30.8,
+     "notes, quizzes, coding labs and an AI tutor."
+    ],
+    [
+     31.27,
+     34.6,
+     "There is also an online clothing store, a learning portal,"
+    ],
+    [
+     34.84,
+     38.5,
+     "a student task tracker, and small tools that run in your browser."
+    ],
+    [
+     39.14,
+     43.2,
+     "I work with React, Next.js, Node and MongoDB,"
+    ],
+    [
+     43.59,
+     46.0,
+     "and I have earned nine Google certificates."
+    ],
+    [
+     46.81,
+     47.9,
+     "Have a project in mind?"
+    ],
+    [
+     48.31,
+     50.2,
+     "Write to me from the website's contact page."
+    ],
+    [
+     50.7,
+     51.7,
+     "Thank you for watching!"
+    ]
+   ]
+  }
+ }
+}

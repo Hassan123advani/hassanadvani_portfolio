@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import Seo from '../components/ui/Seo.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { CardSkeletons, EmptyState, ErrorState } from '../components/ui/States.jsx';
+import ProjectWall from '../components/content/ProjectWall.jsx';
 import ProjectCard from '../components/content/ProjectCard.jsx';
 import { useApi } from '../hooks/useApi.js';
 import { loaders, localProjects } from '../content/data.js';
@@ -34,7 +35,8 @@ export default function Projects() {
   return (
     <>
       <Seo title="Projects" description="Full-stack web apps and browser tools built by Muhammad Hassan Advani." />
-      <section className="page-hero">
+      <section className="page-hero page-hero--wall">
+        <ProjectWall projects={all} />
         <div className="container">
           <h1 className="page-title">Projects</h1>
           <p className="page-lead">From full-stack marketplaces to single-page tools. Open one, try it, or read the code.</p>

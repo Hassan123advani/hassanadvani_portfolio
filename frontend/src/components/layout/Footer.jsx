@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import Icon, { socialIcon } from '../ui/Icon.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
+import Weave from '../ui/Weave.jsx';
 import { NAV } from './Header.jsx';
 
 export default function Footer() {
@@ -11,6 +12,7 @@ export default function Footer() {
 
   return (
     <footer className="footer">
+      <Weave />
       <div className="container">
         {pathname !== '/contact' && (
         <div className="footer__cta">

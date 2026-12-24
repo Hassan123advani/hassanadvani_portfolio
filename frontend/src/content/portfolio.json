@@ -243,37 +243,41 @@
     "video": {
       "provider": "file",
       "youtubeId": "",
-      "url": "/video/intro-en.mp4",
-      "captionsUrl": "/video/intro-en.en.vtt",
+      "url": "/video/intro-v2-en.mp4",
+      "captionsUrl": "/video/intro-v2-en.en.vtt",
       "poster": {
-        "url": "/video/intro-poster.jpg",
-        "alt": "Intro video: Hi, I’m Hassan. I build websites.",
+        "url": "/video/intro-v2-poster.jpg",
+        "alt": "Intro video: Hassan Advani, building useful things for the web.",
         "publicId": "",
         "caption": "",
         "resourceType": "image"
       },
       "title": "Meet me in under a minute",
-      "description": "Who I am, what I build, my projects and certificates, and how to reach me. Voice-over in English or Urdu, with English captions.",
+      "description": "Who I am, what I have built and how to reach me. Voice-over in English or Urdu, with English captions.",
       "chapters": [
         {
           "time": "0:00",
           "label": "Introduction"
         },
         {
-          "time": "0:03",
-          "label": "About & skills"
+          "time": "0:06",
+          "label": "Studies"
         },
         {
-          "time": "0:14",
-          "label": "Services"
+          "time": "0:13",
+          "label": "Souqly"
         },
         {
-          "time": "0:23",
-          "label": "Projects"
+          "time": "0:21",
+          "label": "Hamjamaat"
+        },
+        {
+          "time": "0:28",
+          "label": "More projects"
         },
         {
           "time": "0:36",
-          "label": "Certificates"
+          "label": "Skills & certificates"
         },
         {
           "time": "0:42",
@@ -284,14 +288,74 @@
         {
           "label": "English",
           "lang": "en",
-          "url": "/video/intro-en.mp4",
-          "captionsUrl": "/video/intro-en.en.vtt"
+          "url": "/video/intro-v2-en.mp4",
+          "captionsUrl": "/video/intro-v2-en.en.vtt",
+          "chapters": [
+            {
+              "time": "0:00",
+              "label": "Introduction"
+            },
+            {
+              "time": "0:06",
+              "label": "Studies"
+            },
+            {
+              "time": "0:13",
+              "label": "Souqly"
+            },
+            {
+              "time": "0:21",
+              "label": "Hamjamaat"
+            },
+            {
+              "time": "0:28",
+              "label": "More projects"
+            },
+            {
+              "time": "0:36",
+              "label": "Skills & certificates"
+            },
+            {
+              "time": "0:42",
+              "label": "Contact"
+            }
+          ]
         },
         {
           "label": "اردو",
           "lang": "ur",
-          "url": "/video/intro-ur.mp4",
-          "captionsUrl": "/video/intro-ur.en.vtt"
+          "url": "/video/intro-v2-ur.mp4",
+          "captionsUrl": "/video/intro-v2-ur.en.vtt",
+          "chapters": [
+            {
+              "time": "0:00",
+              "label": "Introduction"
+            },
+            {
+              "time": "0:07",
+              "label": "Studies"
+            },
+            {
+              "time": "0:15",
+              "label": "Souqly"
+            },
+            {
+              "time": "0:25",
+              "label": "Hamjamaat"
+            },
+            {
+              "time": "0:32",
+              "label": "More projects"
+            },
+            {
+              "time": "0:40",
+              "label": "Skills & certificates"
+            },
+            {
+              "time": "0:48",
+              "label": "Contact"
+            }
+          ]
         }
       ]
     }

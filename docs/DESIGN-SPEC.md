@@ -38,8 +38,10 @@ All in [`frontend/src/styles/motion.css`](../frontend/src/styles/motion.css).
 
 | Where | What happens |
 | --- | --- |
-| Hero background (`HeroLattice.jsx`) | Canvas weave with a slow wave; parts around the pointer. Stops off screen and in background tabs; has a pause button |
+| Hero and footer background (`Weave.jsx`) | Canvas weave with a slow wave; parts around the pointer. Stops off screen and in background tabs; has a pause button |
 | Hero name | Rises from its baseline while the font opens from condensed to wide |
+| Page change | The new page opens through a growing diamond, as in the intro video |
+| Projects page (`ProjectWall.jsx`) | Three columns of screenshots drift past each other; has a pause button |
 | Section titles | Stretch out to full width on first view |
 | Rows, cards, images (`Reveal.jsx`) | Rise or wipe in once |
 | Work index preview | The new screenshot wipes over the previous one |

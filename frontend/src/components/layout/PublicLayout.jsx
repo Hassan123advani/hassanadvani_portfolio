@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
@@ -34,6 +34,9 @@ function BackToTop() {
 export default function PublicLayout() {
   const { pathname, hash } = useLocation();
   const { site } = useSite();
+  // Every page after the first opens through a diamond, like the scenes in the intro video.
+  const first = useRef(pathname);
+  if (first.current !== pathname) first.current = null;
 
   useEffect(() => {
     if (hash) {
@@ -50,7 +53,7 @@ export default function PublicLayout() {
       </a>
       {site.announcement && <div className="announcement">{site.announcement}</div>}
       <Header />
-      <main id="main" className="page" key={pathname} tabIndex={-1}>
+      <main id="main" className={`page ${first.current ? '' : 'page--opens'}`} key={pathname} tabIndex={-1}>
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>
