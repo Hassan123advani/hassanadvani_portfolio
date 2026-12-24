@@ -14,9 +14,8 @@ export default function About() {
       <section className="page-hero">
         <div className="container about-hero">
           <Reveal className="about-hero__copy">
-            <p className="kicker">About me</p>
             <h1 className="page-title">
-              Hi, I’m {profile.shortName || profile.name.split(' ')[0]}. <em>{profile.headline}.</em>
+              Hi, I’m {profile.shortName || profile.name.split(' ')[0]}, a {profile.headline}.
             </h1>
             {profile.bio.map((p) => (
               <p key={p.slice(0, 24)} className="about-hero__p">
@@ -55,21 +54,21 @@ export default function About() {
 
       <section className="section section--tint">
         <div className="container two-col">
-          <SectionHeading kicker="Education" title="Where I’ve studied" />
+          <SectionHeading title="Where I’ve studied" />
           <EducationTimeline education={profile.education} />
         </div>
       </section>
 
       <section className="section">
         <div className="container two-col">
-          <SectionHeading kicker="Experience" title="Work & roles" />
+          <SectionHeading title="Work & roles" />
           <ExperienceList experience={profile.experience} />
         </div>
       </section>
 
       <section className="section section--tint">
         <div className="container">
-          <SectionHeading kicker="Skills" title="What I work with" lead="Levels are honest self-assessments and change as I learn." />
+          <SectionHeading title="What I work with" />
           <SkillGroups skills={profile.skills} />
         </div>
       </section>
@@ -77,7 +76,7 @@ export default function About() {
       {profile.learning?.length > 0 && (
         <section className="section">
           <div className="container">
-            <SectionHeading kicker="Right now" title="What I’m learning" />
+            <SectionHeading title="What I’m learning" />
             <div className="learning-grid">
               {profile.learning.map((l, i) => (
                 <Reveal key={l.title} className="learning-card" delay={i * 60}>
@@ -93,11 +92,10 @@ export default function About() {
       {profile.subjects?.length > 0 && (
         <section className="section section--tint">
           <div className="container">
-            <SectionHeading kicker="The road ahead" title="Computer science, by subject" lead="Core areas I’m exploring throughout my degree." />
+            <SectionHeading title="Computer science, by subject" lead="Core areas I’m exploring throughout my degree." />
             <ol className="subjects">
               {profile.subjects.map((s, i) => (
                 <Reveal as="li" key={s.title} delay={(i % 4) * 50}>
-                  <span className="mono">{String(i + 1).padStart(2, '0')}</span>
                   <h3>{s.title}</h3>
                   <p className="muted">{s.description}</p>
                 </Reveal>

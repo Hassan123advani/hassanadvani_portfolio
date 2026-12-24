@@ -1,24 +1,10 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { PageLoader } from '../ui/States.jsx';
 import Icon from '../ui/Icon.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
-
-function ScrollProgress() {
-  const [p, setP] = useState(0);
-  useEffect(() => {
-    const on = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      setP(max > 0 ? scrollY / max : 0);
-    };
-    on();
-    addEventListener('scroll', on, { passive: true });
-    return () => removeEventListener('scroll', on);
-  }, []);
-  return <div className="scroll-progress" style={{ transform: `scaleX(${p})` }} aria-hidden="true" />;
-}
 
 function BackToTop() {
   const [show, setShow] = useState(false);
@@ -48,6 +34,9 @@ function BackToTop() {
 export default function PublicLayout() {
   const { pathname, hash } = useLocation();
   const { site } = useSite();
+  // Every page after the first opens through a diamond, like the scenes in the intro video.
+  const first = useRef(pathname);
+  if (first.current !== pathname) first.current = null;
 
   useEffect(() => {
     if (hash) {
@@ -58,14 +47,13 @@ export default function PublicLayout() {
   }, [pathname, hash]);
 
   return (
-    <div className="site">
+    <div className={`site ${pathname === '/' ? 'site--home' : ''}`}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <ScrollProgress />
       {site.announcement && <div className="announcement">{site.announcement}</div>}
       <Header />
-      <main id="main" className="page-enter" key={pathname} tabIndex={-1}>
+      <main id="main" className={`page ${first.current ? '' : 'page--opens'}`} key={pathname} tabIndex={-1}>
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>

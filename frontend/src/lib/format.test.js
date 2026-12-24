@@ -29,7 +29,7 @@ describe('format helpers', () => {
       'https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_400,c_fill/v1/x.jpg',
     );
     expect(cdn('/assets/profile.jpeg', { w: 400 })).toBe('/assets/profile.webp'); // bundled assets get their WebP twin
-    expect(cdn('/video/intro-poster.jpg', { w: 400 })).toBe('/video/intro-poster.jpg');
+    expect(cdn('/video/intro-v2-poster.jpg', { w: 400 })).toBe('/video/intro-v2-poster.jpg');
   });
 });
 
@@ -39,5 +39,5 @@ describe('cdn (bundled assets)', () => {
     expect(cdnWebp('/assets/projects/focusflow.jpg')).toBe('/assets/projects/focusflow.webp');
     expect(cdnWebp('/assets/certificates/certificate-1.png', { w: 500 })).toBe('/assets/certificates/certificate-1.webp');
   });
-  it('leaves other local files alone', () => expect(cdnWebp('/video/intro-poster.jpg')).toBe('/video/intro-poster.jpg'));
+  it('leaves other local files alone', () => expect(cdnWebp('/video/intro-v2-poster.jpg')).toBe('/video/intro-v2-poster.jpg'));
 });

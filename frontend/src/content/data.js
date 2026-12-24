@@ -1,14 +1,37 @@
 import { api } from '../lib/api.js';
+import { completeProjects, neighbours, sortProjects } from '../lib/projects.js';
 import portfolio from './portfolio.json';
 
 /** Bundled real content, used only when the API is unreachable. */
 const published = (list) => list.filter((x) => x.status === 'published').map((x, i) => ({ id: x.slug || `local-${i}`, ...x }));
-export const localProjects = () => published(portfolio.projects).sort((a, b) => a.order - b.order);
+export const localProjects = () => sortProjects(published(portfolio.projects));
 export const localCertificates = () => published(portfolio.certificates).sort((a, b) => a.order - b.order);
 
+/**
+ * Projects that ship with the site and appear even before they are added in the admin
+ * panel. Once the CMS has a project with the same slug, the CMS version wins.
+ * To take one off the site, remove its slug here.
+ */
+const BUNDLED = ['souqly', 'hamjamaat', 'student-task-tracker', 'portfolio-website', 'master-web-workspace'];
+const complete = (items) => completeProjects(items, localProjects(), BUNDLED);
+
+async function loadProject(slug) {
+  const [one, list] = await Promise.allSettled([
+    api.get(`/public/projects/${encodeURIComponent(slug)}`),
+    loaders.projects(),
+  ]);
+  const all = list.status === 'fulfilled' ? list.value : localProjects();
+  if (one.status === 'fulfilled') {
+    const item = complete([one.value.item]).find((p) => p.slug === slug);
+    return { item, ...neighbours(all, slug) };
+  }
+  if (one.reason?.status === 404 && BUNDLED.includes(slug)) return localProject(slug, all);
+  throw one.reason;
+}
+
 export const loaders = {
-  projects: () => api.get('/public/projects').then((r) => r.items),
-  project: (slug) => api.get(`/public/projects/${encodeURIComponent(slug)}`),
+  projects: () => api.get('/public/projects').then((r) => complete(r.items)),
+  project: loadProject,
   certificates: () => api.get('/public/certificates').then((r) => r.items),
   testimonials: () => api.get('/public/testimonials').then((r) => r.items),
   posts: (params) => api.get(`/public/posts?${new URLSearchParams(params)}`),
@@ -25,12 +48,9 @@ export const loaders = {
   },
 };
 
-export function localProject(slug) {
-  const items = localProjects();
-  const idx = items.findIndex((p) => p.slug === slug);
-  if (idx === -1) return null;
-  const pick = (p) => (p ? { slug: p.slug, title: p.title } : null);
-  return { item: items[idx], prev: pick(items[idx - 1]), next: pick(items[idx + 1]) };
+export function localProject(slug, all = localProjects()) {
+  const item = localProjects().find((p) => p.slug === slug);
+  return item ? { item, ...neighbours(all, slug) } : null;
 }
 
 /** Browser fallback straight to GitHub's public API (60 req/hour per visitor). */

@@ -227,7 +227,7 @@ export const profileSchema = z.object({
   subjects: z.array(z.object({ title: str(100, 1), description: optStr(200) })).max(24).default([]),
   video: z
     .object({
-      // 'file' = a video hosted with the site (e.g. /video/intro-en.mp4); 'cloudinary' = uploaded via the media library
+      // 'file' = a video hosted with the site (e.g. /video/intro-v2-en.mp4); 'cloudinary' = uploaded via the media library
       provider: z.enum(['none', 'youtube', 'cloudinary', 'file']).default('none'),
       youtubeId: z.union([z.literal(''), z.string().regex(/^[\w-]{6,20}$/)]).default(''),
       url: videoSrc,

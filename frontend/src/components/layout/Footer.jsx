@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import Icon, { socialIcon } from '../ui/Icon.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
+import Weave from '../ui/Weave.jsx';
 import { NAV } from './Header.jsx';
 
 export default function Footer() {
@@ -11,13 +12,13 @@ export default function Footer() {
 
   return (
     <footer className="footer">
+      <Weave />
       <div className="container">
         {pathname !== '/contact' && (
         <div className="footer__cta">
-          <p className="kicker">Have an idea?</p>
-          <Link to="/contact" className="footer__big">
-            Let’s build something <em>useful.</em>
-            <Icon name="arrow" size={44} strokeWidth={1.3} />
+          <p className="footer__big">Have a project in mind?</p>
+          <Link to="/contact" className="btn btn--primary">
+            Contact me
           </Link>
         </div>
         )}
@@ -66,9 +67,9 @@ export default function Footer() {
           <span>
             © {year} {profile.name}
           </span>
-          <span className="mono">{profile.location}</span>
+          <span>{profile.location}</span>
           <button type="button" className="footer__top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            Back to top ↑
+            Back to top
           </button>
         </div>
       </div>

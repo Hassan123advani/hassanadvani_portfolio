@@ -33,9 +33,8 @@ export default function Github() {
       <section className="page-hero">
         <div className="container gh-hero">
           <div>
-            <p className="kicker">Open source</p>
             <h1 className="page-title">
-              Live from <em>GitHub.</em>
+              Live from GitHub.
             </h1>
             <p className="page-lead">Public repositories, pulled straight from GitHub and refreshed automatically.</p>
           </div>

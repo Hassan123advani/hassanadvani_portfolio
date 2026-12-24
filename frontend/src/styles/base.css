@@ -13,7 +13,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 16px/1.65 var(--font-body);
+  font: 400 17px/1.6 var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -21,22 +21,9 @@ body {
   overflow-x: hidden;
 }
 
-/* Soft violet glows behind every page (the hero adds its own, stronger pair) */
 .site {
   position: relative;
   isolation: isolate;
-}
-
-.site::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 900px;
-  background:
-    radial-gradient(ellipse 40% 50% at 95% 0%, var(--glow-1), transparent 70%),
-    radial-gradient(ellipse 30% 40% at 0% 60%, var(--glow-2), transparent 70%);
-  pointer-events: none;
-  z-index: -1;
 }
 
 body.nav-open {
@@ -83,20 +70,11 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-stretch: calc(var(--wide) * 1%);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   margin: 0 0 0.5em;
   text-wrap: balance;
-}
-
-h1 em,
-h2 em,
-.page-title em {
-  font-style: normal;
-  background: var(--text-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 p {
@@ -150,7 +128,7 @@ ol {
   background: var(--accent);
   color: var(--accent-ink);
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-weight: 600;
   text-decoration: none;
   transition: top var(--t) var(--ease);
@@ -172,9 +150,9 @@ ol {
 }
 
 .mono {
-  font-family: var(--font-mono);
-  font-size: 0.82em;
-  letter-spacing: 0.01em;
+  /* Small data text (dates, counts): same family, aligned figures. Code uses --font-mono directly. */
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
 }
 
 .muted {
@@ -199,31 +177,6 @@ ol {
   font-size: 1.1rem;
 }
 
-/* Reveal-on-scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity var(--t-slow) var(--ease-out) var(--d, 0ms),
-    transform var(--t-slow) var(--ease-out) var(--d, 0ms);
-}
-
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-.page-enter {
-  animation: page-in 520ms var(--ease-out) both;
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -232,9 +185,5 @@ ol {
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 }

@@ -1,0 +1,475 @@
+/* ------------------------------------------------------------------
+   Motion. Entrances play once; loops are limited to the hero weave,
+   which has its own pause button. Everything is off with
+   prefers-reduced-motion (see the end of this file and base.css).
+------------------------------------------------------------------- */
+
+/* ---------- Page change ---------- */
+.page {
+  animation: page-in 320ms ease-out both;
+}
+
+/* Later pages open through a diamond, the shape of the weave */
+.page--opens {
+  background: var(--bg);
+  position: relative;
+  animation: open-diamond 750ms cubic-bezier(0.65, 0, 0.25, 1) backwards;
+}
+
+.site:has(.page--opens)::before {
+  content: '';
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  z-index: -1;
+  background: var(--field);
+  animation: field-out 800ms linear both;
+}
+
+.site--home:has(.page--opens)::before {
+  inset: 0;
+}
+
+@keyframes open-diamond {
+  from {
+    clip-path: polygon(50vw 45vh, 50vw 45vh, 50vw 45vh, 50vw 45vh);
+  }
+  to {
+    clip-path: polygon(50vw -65vh, 160vw 45vh, 50vw 155vh, -60vw 45vh);
+  }
+}
+
+@keyframes field-out {
+  0%,
+  95% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Inner pages: the title stretches out as the page opens */
+.page-title,
+.w-hero__title {
+  transform-origin: 0 50%;
+  animation: stretch 900ms var(--ease-out) both;
+}
+
+.page-lead,
+.w-hero__lead {
+  animation: rise 800ms var(--ease-out) 140ms both;
+}
+
+@keyframes stretch {
+  from {
+    transform: scaleX(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Scroll entrances ---------- */
+.reveal {
+  transition:
+    opacity 700ms var(--ease-out) var(--d, 0ms),
+    transform 900ms var(--ease-out) var(--d, 0ms),
+    clip-path 1100ms var(--ease-out) var(--d, 0ms);
+}
+
+.reveal:not(.is-in) {
+  opacity: 0;
+}
+
+.reveal--rise:not(.is-in) {
+  transform: translateY(32px);
+}
+
+.reveal--title {
+  transform-origin: 0 50%;
+}
+
+.reveal--title:not(.is-in) {
+  transform: scaleX(0.7);
+}
+
+.reveal--wipe {
+  clip-path: inset(0 0 0 0 round var(--radius));
+}
+
+/* A fully clipped box never reports as visible, so keep a sliver open */
+.reveal--wipe:not(.is-in) {
+  opacity: 1;
+  clip-path: inset(0 0 96% 0 round var(--radius));
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.weave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  /* Fainter behind the copy so the text stays easy to read */
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 45%, #000 70%);
+}
+
+.motion-pause {
+  position: absolute;
+  right: clamp(8px, 1.4vw, 20px);
+  bottom: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: rgba(60, 12, 24, 0.55);
+  color: #ffffff;
+}
+
+.motion-pause:hover {
+  background: rgba(60, 12, 24, 0.85);
+}
+
+/* The name rises out of its baseline while Archivo opens from condensed to wide */
+.hero__word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  vertical-align: top;
+}
+
+.hero__word > span {
+  display: inline-block;
+  animation: name-in 1300ms var(--ease-out) calc(var(--i) * 130ms + 80ms) both;
+}
+
+@keyframes name-in {
+  from {
+    transform: translateY(105%);
+    font-stretch: 62%;
+  }
+  45% {
+    transform: none;
+  }
+}
+
+.hero__copy > * {
+  animation: rise 800ms var(--ease-out) both;
+}
+
+.hero__copy > :nth-child(1) {
+  animation-delay: 420ms;
+}
+
+.hero__copy > :nth-child(2) {
+  animation-delay: 500ms;
+}
+
+.hero__copy > :nth-child(3) {
+  animation-delay: 580ms;
+}
+
+.hero__copy > :nth-child(4) {
+  animation-delay: 660ms;
+}
+
+.hero__facts {
+  animation: rise 800ms var(--ease-out) 740ms both;
+}
+
+.hero__photo {
+  animation: photo-in 1200ms var(--ease-out) 260ms both;
+}
+
+.hero__photo img {
+  animation: settle 1700ms var(--ease-out) 260ms both;
+}
+
+@keyframes photo-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.18);
+  }
+}
+
+@media (max-width: 720px) {
+  .weave {
+    mask-image: none;
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__word {
+    display: block;
+  }
+}
+
+/* ---------- Work index ---------- */
+.work__name {
+  transition: transform var(--t) var(--ease-out), color var(--t-fast) var(--ease);
+}
+
+.work__shot {
+  position: absolute;
+  inset: 0;
+}
+
+.work__shot--in {
+  animation: shot-in 620ms var(--ease-out) both;
+}
+
+.work__shot--in .project-visual__img {
+  animation: settle-sm 900ms var(--ease-out) both;
+}
+
+@keyframes shot-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle-sm {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+.work__text {
+  animation: text-in 420ms var(--ease-out) both;
+}
+
+@keyframes text-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 961px) {
+  .work__row.is-active .work__name {
+    transform: translateX(14px);
+  }
+}
+
+/* ---------- Project wall (projects page) ---------- */
+.page-hero--wall {
+  position: relative;
+  overflow: clip;
+}
+
+.wall {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44%;
+}
+
+.wall__columns {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+}
+
+.wall__column {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  height: max-content;
+  animation: drift 38s linear infinite;
+}
+
+.wall__column:nth-child(2) {
+  animation-direction: reverse;
+  animation-duration: 46s;
+}
+
+.wall__column img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}
+
+.wall.is-paused .wall__column {
+  animation-play-state: paused;
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(calc(-50% - 8px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-hero--wall .project-tools,
+  .page-hero--wall .filters {
+    max-width: 54%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .wall {
+    display: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.footer .motion-pause {
+  top: 12px;
+  bottom: auto;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.footer .weave {
+  mask-image: linear-gradient(#000, transparent 85%);
+  opacity: 0.55;
+}
+
+/* ---------- Technology band ---------- */
+.tech-band {
+  overflow: clip;
+  padding-block: clamp(40px, 6vw, 72px) 0;
+  user-select: none;
+}
+
+.tech-band__row {
+  display: flex;
+  gap: 0.55em;
+  width: max-content;
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: calc(var(--wide) * 1%);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 6rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: var(--accent-text);
+  transform: translateX(calc(var(--p, 0.5) * -26%));
+  will-change: transform;
+}
+
+.tech-band__row + .tech-band__row {
+  color: var(--accent-2);
+  transform: translateX(calc(-33% + var(--p, 0.5) * 26%));
+}
+
+/* ---------- Responses to the pointer ---------- */
+.project-visual__img {
+  transition: transform 900ms var(--ease-out);
+}
+
+.project-card__visual:hover .project-visual__img,
+.work__image:hover .project-visual__img {
+  transform: scale(1.035);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn .icon,
+.work__links .icon,
+.link-arrow .icon {
+  transition: transform var(--t) var(--ease-out);
+}
+
+.btn--primary:hover .icon,
+.work__links a:hover .icon,
+.link-arrow:hover .icon {
+  transform: translate(2px, -2px);
+}
+
+.theme-toggle:hover .icon {
+  transform: rotate(28deg);
+}
+
+.theme-toggle .icon {
+  transition: transform var(--t) var(--ease-out);
+}
+
+.cert-strip__item img {
+  transition: transform var(--t) var(--ease-out), box-shadow var(--t) var(--ease-out);
+}
+
+.cert-strip__item:hover img {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .site::before,
+  .wall__column,
+  .page-title,
+  .page-lead,
+  .w-hero__title,
+  .w-hero__lead,
+  .hero *,
+  .work__shot--in,
+  .work__shot--in *,
+  .work__text {
+    animation: none !important;
+  }
+  .site::before {
+    display: none;
+  }
+  .reveal:not(.is-in) {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
+
+@media print {
+  .reveal:not(.is-in) {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}

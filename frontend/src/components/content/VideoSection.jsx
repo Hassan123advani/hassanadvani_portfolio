@@ -164,7 +164,7 @@ function FilePlayer({ video, poster, onTime }) {
           autoPausing.current = false;
         }}
         onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
-        onTimeUpdate={(e) => onTime?.(e.currentTarget.currentTime, seek)}
+        onTimeUpdate={(e) => onTime?.(e.currentTarget.currentTime, seek, active)}
         aria-label={video.title}
       >
         {current.captionsUrl && <track kind="captions" srcLang="en" label="English captions" src={current.captionsUrl} default />}
@@ -193,26 +193,28 @@ export default function VideoSection() {
   const { profile } = useSite();
   const v = profile.video || {};
   const [time, setTime] = useState(0);
+  const [version, setVersion] = useState(0);
   const seekRef = useRef(null);
   const poster = v.poster?.url ? cdn(v.poster.url, { w: 1280, h: 720 }) : undefined;
   const isFile = (v.provider === 'cloudinary' || v.provider === 'file') && (v.url || v.versions?.length);
   const ready = (v.provider === 'youtube' && v.youtubeId) || isFile;
-  const chapters = (v.chapters || []).map((c) => ({ ...c, s: toSeconds(c.time) }));
+  const chapters = (v.versions?.[version]?.chapters || v.chapters || []).map((c) => ({ ...c, s: toSeconds(c.time) }));
   const currentChapter = chapters.reduce((acc, c, i) => (time >= c.s ? i : acc), -1);
 
   return (
     <section className="section" id="intro-video" aria-labelledby="video-title">
       <div className="container">
-        <SectionHeading index="◉" kicker="Introduction" title={<span id="video-title">{v.title || 'Meet me in two minutes'}</span>} lead={v.description} />
+        <SectionHeading title={<span id="video-title">{v.title || 'Meet me in two minutes'}</span>} lead={v.description} />
         <div className="video-layout">
           <Reveal className="video-shell">
             {ready && isFile && (
               <FilePlayer
                 video={v}
                 poster={poster}
-                onTime={(t, seek) => {
+                onTime={(t, seek, version) => {
                   seekRef.current = seek;
                   setTime(t);
+                  setVersion(version);
                 }}
               />
             )}

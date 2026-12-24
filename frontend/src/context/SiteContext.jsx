@@ -7,6 +7,16 @@ const SiteContext = createContext(null);
 const merge = (base, remote) => (remote ? { ...base, ...remote } : base);
 
 /**
+ * The saved profile may still point at the first intro video, which no longer ships
+ * with the site. In that case use the bundled one. Any other saved video is kept.
+ */
+const RETIRED_VIDEO = /^\/video\/intro-(en|ur)\.mp4$/;
+const mergeProfile = (remote) => {
+  const profile = merge(portfolio.profile, remote);
+  return RETIRED_VIDEO.test(profile.video?.url || '') ? { ...profile, video: portfolio.profile.video } : profile;
+};
+
+/**
  * Loads profile / site / SEO settings from the API once. Until it answers
  * (or if the API is unreachable) the bundled real content is shown.
  */
@@ -25,7 +35,7 @@ export function SiteProvider({ children }) {
       .then((r) => {
         if (!alive) return;
         setState({
-          profile: merge(portfolio.profile, r.profile),
+          profile: mergeProfile(r.profile),
           site: merge(portfolio.site, r.site),
           seo: merge(portfolio.seo, r.seo),
           source: r.profile ? 'live' : 'fallback',

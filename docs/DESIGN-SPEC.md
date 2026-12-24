@@ -1,54 +1,56 @@
-# Design spec — redesign v2 (“violet night”)
+# Design spec: v3 (“maroon and navy”)
 
-Taken from the supplied mock-up (`01 Home@1x.png`, 1440 × 960). All values live in
-[`frontend/src/styles/tokens.css`](../frontend/src/styles/tokens.css); components use only these variables.
+All values live in [`frontend/src/styles/tokens.css`](../frontend/src/styles/tokens.css); components use only these variables.
+
+## Principles
+
+1. **The work comes first.** The home page opens with the name, then a list of every project. Nothing sits between them.
+2. **One bold moment.** The maroon hero is the only large colour field. Everything after it is quiet: white or navy ground, hairline rules, no gradients or glows.
+3. **Evidence over claims.** Skills are listed next to the projects that use them. There are no percentage bars.
+4. **Motion belongs to the subject.** The hero weave is the diamond pattern of the tie in the portrait. Entrances play once, and nothing loops without a pause button.
 
 ## Colour
 
-| Token | Dark (default) | Light | Use |
+| Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--bg` | `#0b0b10` | `#f7f7fb` | Page background (near-black with a cool tint) |
-| `--bg-2` | `#0f0f15` | `#efeff6` | Tinted sections |
-| `--surface` / `--surface-2` | `#14141b` / `#1b1b24` | `#ffffff` / `#f1f0f8` | Cards, social chips, inputs |
-| `--code-bg` | `#111117` | `#f4f3fa` | Code card |
-| `--line` / `--line-2` | white 8% / 15% | ink 9% / 18% | Hairline borders |
-| `--ink` / `--ink-2` / `--muted` | `#f5f5f7` / `#c9c9d1` / `#9b9ba7` | `#12121c` / `#353545` / `#5d5d6e` | Text |
-| `--accent` | `#6d3df5` | `#6d28d9` | Brand violet |
-| `--accent-grad` | `#7c3aed → #4f46e5` | `#6d28d9 → #4f46e5` | Primary buttons, “HA” logo, Contact pill, active filters |
-| `--text-grad` | `#c084fc → #a78bfa → #818cf8` | `#9333ea → #7c3aed → #4f46e5` | Gradient words (“Advani”, `<em>` in titles) |
-| `--accent-text` | `#b197fc` | `#5b21b6` | Links, badges, “Tech:” label, typing line |
-| `--glow-1` / `--glow-2` | violet 35% / indigo 18% | 18% / 10% | Background glows (top-right, bottom-left) |
-| `--ok` | `#6ee7b7` | `#047857` | Code strings, live dot |
-
-Contrast: body text ≥ 7:1, muted text ≥ 6:1, white on the button gradient ≥ 5.4:1 (WCAG AA).
+| `--field` | `#6b1b2d` | `#571424` | Home hero, covers for projects without a screenshot |
+| `--accent` | `#7a1f35` | `#b23a55` | Primary buttons, active filter |
+| `--accent-text` | `#7a1f35` | `#f4a6b6` | Links, selected project |
+| `--footer` | `#131c33` | `#0b1020` | Footer (navy in both themes) |
+| `--bg` / `--bg-2` | `#fbfcfe` / `#eef2f8` | `#10172a` / `#151e35` | Page, tinted sections |
+| `--ink` / `--ink-2` / `--muted` | `#131c33` / `#36405a` / `#566079` | `#eef1f8` / `#c6cee0` / `#9ba7c2` | Text |
 
 ## Type
 
-- **Display / headings:** Inter Tight 700 (500–800 loaded), tracking −0.02em
-- **Body:** Inter 400/500/600/700, 16px / 1.65
-- **Mono:** JetBrains Mono 400/500 — badge `</>`, typing role, code card, kickers
-- Hero name: `clamp(3.2rem, 7vw, 5.6rem)`, line-height 1; page titles `clamp(2.6rem, 7vw, 5.4rem)`
-- Loaded from Google Fonts with `display=swap`, non-blocking (preload + media swap)
+- **Archivo Variable** for everything, self-hosted through `@fontsource-variable/archivo`. Headings use the width axis (`--wide: 116`) at weight 700; body text is normal width, 17px / 1.6.
+- **JetBrains Mono Variable** only for code.
+- The hero name (`--fs-hero`) spans the container on wide screens and breaks into two lines on phones.
+- Sentence case. No all-caps labels above headings.
 
 ## Layout
 
-- Container 1280px + gutter `clamp(20px, 5.5vw, 80px)` (80px at 1440 as in the mock-up); header 88px (68px mobile)
-- **Nav:** logo square (44px, radius 12, gradient) + name · plain text links (muted → white when active) ·
-  theme toggle · gradient pill “Contact”. Extra pages sit under “More”; mobile = full-screen hamburger menu.
-- **Hero:** pill badge → two-line name (second word gradient) → typing role → intro → primary pill
-  “View Projects” + outline pill “Contact Me” → rounded-square social chips → “Tech:” row.
-  Right column: square photo card (radius 28) above a code card (radius 18).
-- Radius: pills 999px, cards 18px, large cards 28px, chips 12px. Shadows: soft deep shadow + violet glow on accent buttons.
-- Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64. Touch targets ≥ 44px.
+- Container 1280px, left aligned. Radius 6 to 10px. Cards only where something is truly separate (services, certificates, forms).
+- **Work index** (`WorkIndex.jsx`): from 961px, a list beside a preview that follows hover and keyboard focus. Below that, cards with images; on phones the first four keep their image and the rest become rows.
 
-## Breakpoints
+## Motion
 
-- **1440 desktop:** two-column hero, full nav.
-- **≤1023 tablet:** hamburger menu; hero stacks, photo + code card side by side.
-- **≤600 mobile:** photo and code card stack under the copy, primary/secondary buttons share a row,
-  filter chips become a horizontal scroll row.
+All in [`frontend/src/styles/motion.css`](../frontend/src/styles/motion.css).
 
-## Effects
+| Where | What happens |
+| --- | --- |
+| Hero and footer background (`Weave.jsx`) | Canvas weave with a slow wave; parts around the pointer. Stops off screen and in background tabs; has a pause button |
+| Hero name | Rises from its baseline while the font opens from condensed to wide |
+| Page change | The new page opens through a growing diamond, as in the intro video |
+| Projects page (`ProjectWall.jsx`) | Three columns of screenshots drift past each other; has a pause button |
+| Section titles | Stretch out to full width on first view |
+| Rows, cards, images (`Reveal.jsx`) | Rise or wipe in once |
+| Work index preview | The new screenshot wipes over the previous one |
+| Technology band (`TechBand.jsx`) | Two rows slide in opposite directions with the scroll position |
 
-Radial violet/indigo glows behind each page, gradient text, typing caret, reveal-on-scroll and hero rise
-animations — all disabled under `prefers-reduced-motion`. Scroll progress bar and floating back-to-top use the accent gradient.
+With `prefers-reduced-motion` everything is shown at once and the weave starts paused.
+
+## Project data
+
+- Projects come from the CMS. The slugs in `BUNDLED` (`frontend/src/content/data.js`) are also shown from `portfolio.json` until the CMS has them; then the CMS version wins.
+- Order: level (Advanced, Intermediate, Beginner), then the order set in the admin panel.
+- Covers are real screenshots, 1440 × 900, as `.jpg` with a `.webp` twin in `frontend/public/assets/projects/`. Screens that need a login or a database use sample data and say so in the alt text.
