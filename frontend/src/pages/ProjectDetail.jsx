@@ -65,7 +65,7 @@ export default function ProjectDetail() {
         </section>
 
         <section className="container">
-          <Reveal className="project-hero-visual">
+          <Reveal kind="wipe" className="project-hero-visual">
             <ProjectVisual project={p} eager />
           </Reveal>
         </section>

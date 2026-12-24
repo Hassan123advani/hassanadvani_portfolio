@@ -7,7 +7,7 @@ All values live in [`frontend/src/styles/tokens.css`](../frontend/src/styles/tok
 1. **The work comes first.** The home page opens with the name, then a list of every project. Nothing sits between them.
 2. **One bold moment.** The maroon hero is the only large colour field. Everything after it is quiet: white or navy ground, hairline rules, no gradients or glows.
 3. **Evidence over claims.** Skills are listed next to the projects that use them. There are no percentage bars.
-4. **Content is always visible.** Sections do not fade in on scroll. Motion only answers a visitor's action.
+4. **Motion belongs to the subject.** The hero weave is the diamond pattern of the tie in the portrait. Entrances play once, and nothing loops without a pause button.
 
 ## Colour
 
@@ -31,6 +31,21 @@ All values live in [`frontend/src/styles/tokens.css`](../frontend/src/styles/tok
 
 - Container 1280px, left aligned. Radius 6 to 10px. Cards only where something is truly separate (services, certificates, forms).
 - **Work index** (`WorkIndex.jsx`): from 961px, a list beside a preview that follows hover and keyboard focus. Below that, cards with images; on phones the first four keep their image and the rest become rows.
+
+## Motion
+
+All in [`frontend/src/styles/motion.css`](../frontend/src/styles/motion.css).
+
+| Where | What happens |
+| --- | --- |
+| Hero background (`HeroLattice.jsx`) | Canvas weave with a slow wave; parts around the pointer. Stops off screen and in background tabs; has a pause button |
+| Hero name | Rises from its baseline while the font opens from condensed to wide |
+| Section titles | Stretch out to full width on first view |
+| Rows, cards, images (`Reveal.jsx`) | Rise or wipe in once |
+| Work index preview | The new screenshot wipes over the previous one |
+| Technology band (`TechBand.jsx`) | Two rows slide in opposite directions with the scroll position |
+
+With `prefers-reduced-motion` everything is shown at once and the weave starts paused.
 
 ## Project data
 

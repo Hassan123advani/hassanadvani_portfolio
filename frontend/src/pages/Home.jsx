@@ -1,7 +1,12 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/ui/Seo.jsx';
 import SectionHeading from '../components/ui/SectionHeading.jsx';
 import { CardSkeletons, EmptyState, ErrorState } from '../components/ui/States.jsx';
+import HeroLattice from '../components/content/HeroLattice.jsx';
+import TechBand from '../components/content/TechBand.jsx';
+import Reveal from '../components/ui/Reveal.jsx';
+import { techUsage } from '../lib/projects.js';
 import WorkIndex from '../components/content/WorkIndex.jsx';
 import PostCard from '../components/content/PostCard.jsx';
 import VideoSection from '../components/content/VideoSection.jsx';
@@ -23,10 +28,18 @@ function Hero() {
 
   return (
     <section className="hero" aria-labelledby="hero-title">
+      <HeroLattice />
       <div className="container hero__grid">
         <h1 className="hero__title" id="hero-title">
           {start > 0 && <span className="sr-only">{words.slice(0, start).join(' ')} </span>}
-          {words.slice(start).join(' ')}
+          {words.slice(start).map((w, i) => (
+            <Fragment key={w}>
+              {i > 0 && ' '}
+              <span className="hero__word" style={{ '--i': i }}>
+                <span>{w}</span>
+              </span>
+            </Fragment>
+          ))}
         </h1>
         <div className="hero__copy">
           <p className="hero__tagline">{profile.tagline || profile.headline}</p>
@@ -160,11 +173,11 @@ function CertificatesPreview() {
           }
         />
         <div className="cert-strip">
-          {data.slice(0, 4).map((c) => (
-            <Link to="/certificates" key={c.id || c.title} className="cert-strip__item">
+          {data.slice(0, 4).map((c, i) => (
+            <Reveal as={Link} to="/certificates" key={c.id || c.title} className="cert-strip__item" delay={i * 90}>
               {c.image?.url && <img src={cdn(c.image.url, { w: 520 })} alt="" loading="lazy" />}
               <span>{c.title}</span>
-            </Link>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -226,14 +239,14 @@ function ServicesTeaser() {
           }
         />
         <ul className="service-list">
-          {profile.services.map((s) => (
-            <li key={s.title} className="service-row">
+          {profile.services.map((s, i) => (
+            <Reveal as="li" key={s.title} className="service-row" delay={i * 90}>
               <h3>{s.title}</h3>
               <p className="muted">{s.description}</p>
               <Link to={`/contact?type=${encodeURIComponent(s.title)}`} className="link-arrow" aria-label={`Ask about ${s.title}`}>
                 Ask about this
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>
@@ -273,6 +286,7 @@ export default function Home() {
       <Hero />
       <Work projects={projects} loading={loading} error={error} reload={reload} />
       <About />
+      {projects.length > 0 && <TechBand names={techUsage(projects).slice(0, 14).map((t) => t.name)} />}
       <Skills projects={projects} />
       <VideoSection />
       <CertificatesPreview />

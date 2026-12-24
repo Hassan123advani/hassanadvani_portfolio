@@ -39,7 +39,7 @@ export function ProjectVisual({ project, eager = false }) {
 
 export default function ProjectCard({ project, index = 0, large = false, priority = false }) {
   return (
-    <Reveal as="article" className={`project-card ${large ? 'project-card--large' : ''}`} delay={(index % 3) * 80}>
+    <Reveal as="article" className={`project-card ${large ? 'project-card--large' : ''}`} delay={(index % 2) * 110}>
       <Link to={`/projects/${project.slug}`} className="project-card__visual" aria-label={`${project.title} details`}>
         <ProjectVisual project={project} eager={priority} />
       </Link>

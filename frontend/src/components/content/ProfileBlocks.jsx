@@ -7,15 +7,15 @@ import { techUsage } from '../../lib/projects.js';
 export function SkillGroups({ skills = [] }) {
   return (
     <div className="skills">
-      {skills.map((g) => (
-        <div key={g.group} className="skill-group">
+      {skills.map((g, i) => (
+        <Reveal key={g.group} className="skill-group" delay={i * 80}>
           <h3>{g.group}</h3>
           <ul>
             {g.items.map((s) => (
               <li key={s.name}>{s.name}</li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       ))}
     </div>
   );
@@ -27,8 +27,8 @@ export function TechUsage({ projects = [], limit }) {
   if (!rows.length) return null;
   return (
     <dl className="tech-usage">
-      {rows.map((t) => (
-        <div key={t.name}>
+      {rows.map((t, i) => (
+        <Reveal key={t.name} delay={Math.min(i, 6) * 60}>
           <dt>{t.name}</dt>
           <dd>
             {t.projects.map((p) => (
@@ -37,7 +37,7 @@ export function TechUsage({ projects = [], limit }) {
               </Link>
             ))}
           </dd>
-        </div>
+        </Reveal>
       ))}
     </dl>
   );

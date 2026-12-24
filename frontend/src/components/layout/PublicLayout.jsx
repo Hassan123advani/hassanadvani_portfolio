@@ -50,7 +50,7 @@ export default function PublicLayout() {
       </a>
       {site.announcement && <div className="announcement">{site.announcement}</div>}
       <Header />
-      <main id="main" key={pathname} tabIndex={-1}>
+      <main id="main" className="page" key={pathname} tabIndex={-1}>
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>
