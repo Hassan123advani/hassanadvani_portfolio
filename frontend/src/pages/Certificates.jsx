@@ -23,9 +23,8 @@ export default function Certificates() {
       <Seo title="Certificates" description="Certificates and coursework completed by Muhammad Hassan Advani." />
       <section className="page-hero">
         <div className="container">
-          <p className="kicker">Continuous learning</p>
           <h1 className="page-title">
-            Certificates & <em>coursework.</em>
+            Certificates & coursework.
           </h1>
           <p className="page-lead">Learning milestones completed alongside my degree. Select any certificate to view it full size.</p>
         </div>
@@ -43,7 +42,7 @@ export default function Certificates() {
                 {c.image?.url && <img src={cdn(c.image.url, { w: 1100 })} alt={c.image.alt || c.title} />}
               </button>
               <div className="cert-feature__body">
-                <p className="mono kicker">{[c.issuer, 'Professional certificate', c.platform && `via ${c.platform}`].filter(Boolean).join(' · ')}</p>
+                <p className="muted">{[c.issuer, 'Professional certificate', c.platform && `via ${c.platform}`].filter(Boolean).join(', ')}</p>
                 <h2>{c.title}</h2>
                 {c.issuedOn && (
                   <p className="muted">

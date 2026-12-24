@@ -1,31 +1,45 @@
 import Reveal from '../ui/Reveal.jsx';
 import { EmptyState } from '../ui/States.jsx';
 import { Link } from 'react-router-dom';
+import { techUsage } from '../../lib/projects.js';
 
+/** Skills by group, as edited in Admin → Profile. */
 export function SkillGroups({ skills = [] }) {
   return (
     <div className="skills">
-      {skills.map((g, gi) => (
-        <Reveal key={g.group} className="skill-group" delay={gi * 70}>
+      {skills.map((g) => (
+        <div key={g.group} className="skill-group">
           <h3>{g.group}</h3>
           <ul>
             {g.items.map((s) => (
-              <li key={s.name}>
-                <div className="skill">
-                  <span>{s.name}</span>
-                  {typeof s.level === 'number' && <span className="mono muted">{s.level}%</span>}
-                </div>
-                {typeof s.level === 'number' && (
-                  <span className="meter" role="meter" aria-valuenow={s.level} aria-valuemin={0} aria-valuemax={100} aria-label={`${s.name} self-assessed level`}>
-                    <i style={{ '--w': `${s.level}%` }} />
-                  </span>
-                )}
-              </li>
+              <li key={s.name}>{s.name}</li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       ))}
     </div>
+  );
+}
+
+/** Technologies taken from the projects themselves, each linked to where it was used. */
+export function TechUsage({ projects = [], limit }) {
+  const rows = techUsage(projects).slice(0, limit);
+  if (!rows.length) return null;
+  return (
+    <dl className="tech-usage">
+      {rows.map((t) => (
+        <div key={t.name}>
+          <dt>{t.name}</dt>
+          <dd>
+            {t.projects.map((p) => (
+              <Link key={p.slug} to={`/projects/${p.slug}`}>
+                {p.title}
+              </Link>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -35,7 +49,7 @@ export function EducationTimeline({ education = [] }) {
       {education.map((e, i) => (
         <Reveal as="li" key={`${e.institution}-${i}`} className={`timeline__item ${i === 0 && /progress/i.test(e.status) ? 'is-current' : ''}`} delay={i * 80}>
           <span className="timeline__dot" aria-hidden="true" />
-          <p className="mono timeline__meta">{[e.period, e.status].filter(Boolean).join(' · ')}</p>
+          <p className="mono timeline__meta">{[e.period, e.status].filter(Boolean).join(', ')}</p>
           <h3>{e.credential || e.institution}</h3>
           {e.credential && <p className="timeline__org">{e.institution}</p>}
           {e.description && <p className="muted">{e.description}</p>}
@@ -58,7 +72,7 @@ export function ExperienceList({ experience = [] }) {
       {experience.map((x, i) => (
         <Reveal as="li" key={`${x.role}-${i}`} className="timeline__item" delay={i * 80}>
           <span className="timeline__dot" aria-hidden="true" />
-          <p className="mono timeline__meta">{[x.period, x.location].filter(Boolean).join(' · ')}</p>
+          <p className="mono timeline__meta">{[x.period, x.location].filter(Boolean).join(', ')}</p>
           <h3>{x.role}</h3>
           {x.organization && <p className="timeline__org">{x.organization}</p>}
           {x.description && <p className="muted">{x.description}</p>}

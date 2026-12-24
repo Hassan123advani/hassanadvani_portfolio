@@ -47,18 +47,17 @@ export default function ProjectDetail() {
             <Link to="/projects" className="back-link">
               <Icon name="arrowLeft" size={15} /> All projects
             </Link>
-            <p className="kicker">{[p.level, p.category].filter(Boolean).join(' · ')}</p>
             <h1 className="page-title">{p.title}</h1>
             <p className="page-lead">{p.summary}</p>
             <div className="hero__actions">
               {p.liveUrl && (
                 <a className="btn btn--primary" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
-                  Live Demo <Icon name="arrow" size={16} />
+                  Open live site <Icon name="arrow" size={16} />
                 </a>
               )}
               {p.githubUrl && (
                 <a className="btn btn--ghost" href={p.githubUrl} target="_blank" rel="noopener noreferrer">
-                  <Icon name="github" size={16} /> GitHub
+                  <Icon name="github" size={16} /> View code
                 </a>
               )}
             </div>
@@ -139,7 +138,7 @@ export default function ProjectDetail() {
         <nav className="container pager" aria-label="More projects">
           {prev ? (
             <Link to={`/projects/${prev.slug}`} className="pager__link">
-              <span className="mono muted">← Previous</span>
+              <span className="mono muted">Previous project</span>
               {prev.title}
             </Link>
           ) : (
@@ -147,7 +146,7 @@ export default function ProjectDetail() {
           )}
           {next && (
             <Link to={`/projects/${next.slug}`} className="pager__link pager__link--next">
-              <span className="mono muted">Next →</span>
+              <span className="mono muted">Next project</span>
               {next.title}
             </Link>
           )}

@@ -6,7 +6,7 @@
 
 .writing,
 .w-article {
-  --w-radius: 22px;
+  --w-radius: var(--radius);
   --w-glow: 0 0 0 1px var(--line), 0 30px 80px -40px var(--glow-1);
   --w-card: var(--surface);
   overflow-x: clip;
@@ -18,10 +18,7 @@
   align-items: center;
   gap: 6px;
   margin: 0 0 12px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
   color: var(--accent-text);
 }
 
@@ -31,7 +28,7 @@
   gap: 6px;
   height: 28px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--line-2);
   background: color-mix(in srgb, var(--bg) 70%, transparent);
   backdrop-filter: blur(8px);
@@ -59,8 +56,7 @@ a.w-badge:hover {
   align-items: center;
   gap: 4px 0;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
@@ -168,128 +164,26 @@ a.w-badge:hover {
 /* ---------- Hero ---------- */
 .w-hero {
   position: relative;
-  padding: clamp(56px, 10vw, 120px) 0 clamp(28px, 5vw, 48px);
+  padding: clamp(40px, 7vw, 88px) 0 clamp(28px, 5vw, 48px);
   isolation: isolate;
 }
 
-.w-hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.w-hero__glow {
-  position: absolute;
-  top: -30%;
-  left: 50%;
-  width: min(900px, 120vw);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, var(--glow-1), transparent 70%);
-  filter: blur(10px);
-}
-
-.w-hero__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 72%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 72%);
-}
-
-.w-hero__float {
-  position: absolute;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: var(--accent-text);
-  opacity: 0.18;
-  animation: w-float 9s ease-in-out infinite;
-}
-
-.w-hero__float--1 {
-  top: 22%;
-  left: 7%;
-  font-size: 2.4rem;
-}
-.w-hero__float--2 {
-  top: 16%;
-  right: 9%;
-  font-size: 2rem;
-  animation-delay: -3s;
-}
-.w-hero__float--3 {
-  bottom: 14%;
-  right: 18%;
-  font-size: 2.8rem;
-  animation-delay: -6s;
-}
-
-@keyframes w-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0);
-  }
-  50% {
-    transform: translateY(-14px) rotate(-4deg);
-  }
-}
-
 .w-hero__inner {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: block;
 }
 
 .w-hero__title {
   margin: 0 0 18px;
-  font-size: clamp(2.6rem, 8vw, 5.6rem);
+  font-size: clamp(2.3rem, 5.6vw, 4.6rem);
   line-height: 1;
   letter-spacing: -0.03em;
 }
 
-.w-hero__title em {
-  position: relative;
-  white-space: nowrap;
-  text-shadow: 0 0 40px var(--glow-1);
-}
-
-:root[data-theme='light'] .w-hero__title em {
-  text-shadow: none;
-}
-
 .w-hero__lead {
   max-width: 560px;
-  margin: 0 auto 32px;
+  margin: 0 0 32px;
   font-size: clamp(1.02rem, 2vw, 1.2rem);
   color: var(--muted);
-}
-
-.w-enter {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: w-enter 0.7s var(--ease-out) forwards;
-}
-.w-enter--2 {
-  animation-delay: 0.08s;
-}
-.w-enter--3 {
-  animation-delay: 0.16s;
-}
-.w-enter--4 {
-  animation-delay: 0.24s;
-}
-
-@keyframes w-enter {
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* ---------- Search ---------- */
@@ -300,7 +194,7 @@ a.w-badge:hover {
   width: min(620px, 100%);
   padding: 7px 7px 7px 18px;
   border: 1px solid var(--line-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--surface) 80%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -358,14 +252,14 @@ a.w-badge:hover {
 .w-cats__scroll {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
 }
 
 .w-chip {
   height: 38px;
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-2);
@@ -585,7 +479,7 @@ a.w-badge:hover {
 }
 
 .w-author__dot {
-  background: linear-gradient(135deg, var(--accent), var(--amber));
+  background: var(--accent);
 }
 
 .w-author__dot--lg {
@@ -786,16 +680,6 @@ a.w-badge:hover {
   isolation: isolate;
 }
 
-.w-news__glow {
-  position: absolute;
-  right: -10%;
-  bottom: -60%;
-  z-index: -1;
-  width: 520px;
-  aspect-ratio: 1;
-  background: radial-gradient(closest-side, var(--glow-1), transparent);
-}
-
 .w-news__title {
   margin: 0 0 12px;
   font-size: clamp(1.9rem, 4vw, 3rem);
@@ -811,7 +695,7 @@ a.w-badge:hover {
   align-items: center;
   gap: 10px;
   padding: 6px 6px 6px 18px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--line-2);
   background: var(--bg);
   color: var(--muted);
@@ -989,8 +873,6 @@ a.w-badge:hover {
 .w-facts dt {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -1202,8 +1084,6 @@ a.w-badge:hover {
 .code-block__lang {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: #8d8f95;
 }
 

@@ -40,20 +40,17 @@ export function ProjectVisual({ project, eager = false }) {
 export default function ProjectCard({ project, index = 0, large = false, priority = false }) {
   return (
     <Reveal as="article" className={`project-card ${large ? 'project-card--large' : ''}`} delay={(index % 3) * 80}>
-      <Link to={`/projects/${project.slug}`} className="project-card__visual" aria-label={`${project.title} — case study`}>
+      <Link to={`/projects/${project.slug}`} className="project-card__visual" aria-label={`${project.title} details`}>
         <ProjectVisual project={project} eager={priority} />
-        <span className="project-card__index mono">{String(index + 1).padStart(2, '0')}</span>
       </Link>
       <div className="project-card__body">
-        <p className="project-card__meta mono">
-          {[project.level, project.category].filter(Boolean).join(' · ')}
-        </p>
+        <p className="project-card__meta">{project.category}</p>
         <h3>
           <Link to={`/projects/${project.slug}`}>{project.title}</Link>
         </h3>
         <p className="project-card__summary">{project.summary}</p>
         <ul className="chips" aria-label="Technologies">
-          {project.techStack?.slice(0, 5).map((t) => (
+          {project.techStack?.slice(0, 6).map((t) => (
             <li key={t} className="chip">
               {t}
             </li>
@@ -61,11 +58,11 @@ export default function ProjectCard({ project, index = 0, large = false, priorit
         </ul>
         <div className="project-card__links">
           <Link to={`/projects/${project.slug}`} className="link-arrow">
-            Case study <Icon name="arrowRight" size={15} />
+            Read more
           </Link>
           {project.liveUrl && (
             <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="link-arrow">
-              Live demo <Icon name="arrow" size={15} />
+              Live site <Icon name="external" size={15} />
             </a>
           )}
           {project.githubUrl && (

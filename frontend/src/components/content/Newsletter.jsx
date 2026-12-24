@@ -38,13 +38,11 @@ export default function Newsletter({ source = 'writing' }) {
   const done = state.status === 'success';
   return (
     <section className="w-news" aria-labelledby={`${id}-title`}>
-      <div className="w-news__glow" aria-hidden="true" />
       <div className="w-news__copy">
-        <p className="w-label">Newsletter</p>
         <h2 id={`${id}-title`} className="w-news__title">
-          Stay in the <em>loop.</em>
+          Get new articles by email
         </h2>
-        <p className="w-news__text">New articles, project write-ups and lessons from the build — only when there’s something worth sharing. No spam, unsubscribe any time.</p>
+        <p className="w-news__text">I write only when there’s something worth sharing. No spam, unsubscribe any time.</p>
       </div>
       <form className="w-news__form" onSubmit={submit} noValidate>
         <label htmlFor={`${id}-email`} className="sr-only">

@@ -60,7 +60,7 @@ function Featured({ post }) {
             </span>
           </div>
           <Link to={articlePath(post.slug)} className="btn btn--primary">
-            Read article <Icon name="arrowRight" size={16} />
+            Read article
           </Link>
         </div>
       </div>
@@ -87,7 +87,7 @@ function FeaturedFallback() {
         <p className="w-featured__excerpt">I’m drafting notes from the projects I’m building and the things I’m learning in computer science. The best one will live right here.</p>
         <div className="w-featured__foot">
           <Link to="/projects" className="btn btn--ghost">
-            See what I’m building <Icon name="arrowRight" size={16} />
+            See what I’m building
           </Link>
         </div>
       </div>
@@ -155,22 +155,12 @@ export default function Writing() {
 
       {/* ---------- Hero ---------- */}
       <section className="w-hero">
-        <div className="w-hero__bg" aria-hidden="true">
-          <span className="w-hero__glow" />
-          <span className="w-hero__grid" />
-          <span className="w-hero__float w-hero__float--1">{'</>'}</span>
-          <span className="w-hero__float w-hero__float--2">{'{ }'}</span>
-          <span className="w-hero__float w-hero__float--3">#</span>
-        </div>
         <div className="container w-hero__inner">
-          <p className="w-label w-enter">Writing / Journal</p>
-          <h1 className="w-hero__title w-enter w-enter--2">
-            Notes from <em>the build.</em>
-          </h1>
-          <p className="w-hero__lead w-enter w-enter--3">Thoughts, lessons and discoveries from my journey in technology.</p>
+          <h1 className="w-hero__title">Notes from the build</h1>
+          <p className="w-hero__lead">Thoughts, lessons and discoveries from my journey in technology.</p>
 
           <form
-            className="w-search w-enter w-enter--4"
+            className="w-search"
             role="search"
             onSubmit={(e) => {
               e.preventDefault();
@@ -230,7 +220,6 @@ export default function Writing() {
       <section className="container w-section" aria-labelledby="w-latest">
         <header className="w-section__head">
           <div>
-            <p className="w-label">{filtered ? 'Results' : 'Latest'}</p>
             <h2 id="w-latest" className="w-section__title">
               {filtered ? (
                 <>
@@ -325,7 +314,7 @@ export default function Writing() {
           <p className="w-cta__text">Explore what I’m building and let’s create something meaningful.</p>
           <div className="w-cta__actions">
             <Link to="/projects" className="btn btn--primary">
-              Explore My Work <Icon name="arrowRight" size={16} />
+              Explore My Work
             </Link>
             <Link to="/contact" className="btn btn--ghost">
               Let’s Talk

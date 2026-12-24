@@ -203,7 +203,7 @@ export default function VideoSection() {
   return (
     <section className="section" id="intro-video" aria-labelledby="video-title">
       <div className="container">
-        <SectionHeading index="◉" kicker="Introduction" title={<span id="video-title">{v.title || 'Meet me in two minutes'}</span>} lead={v.description} />
+        <SectionHeading title={<span id="video-title">{v.title || 'Meet me in two minutes'}</span>} lead={v.description} />
         <div className="video-layout">
           <Reveal className="video-shell">
             {ready && isFile && (

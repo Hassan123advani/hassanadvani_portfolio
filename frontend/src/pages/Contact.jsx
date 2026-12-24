@@ -26,9 +26,8 @@ export default function Contact() {
       <section className="page-hero">
         <div className="container contact-layout">
           <Reveal className="contact-intro">
-            <p className="kicker">Say hello</p>
             <h1 className="page-title">
-              Let’s build something <em>useful.</em>
+              Let’s build something useful.
             </h1>
             <p className="page-lead">Have a project idea, a question or an opportunity to collaborate? I’d be glad to hear from you.</p>
             <ul className="contact-list">

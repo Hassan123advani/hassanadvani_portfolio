@@ -335,85 +335,81 @@
   },
   "projects": [
     {
-      "title": "FocusFlow",
-      "slug": "focusflow",
-      "summary": "A focused task planner with a working Pomodoro timer, task states and browser storage.",
-      "description": "<p>FocusFlow is a calm, single-page task planner built to make room for deep work. It pairs a simple task list with a working Pomodoro timer so planning and focusing happen in the same place.</p><h3>What it does</h3><ul><li>Add, complete and remove tasks with clear task states</li><li>Run focus and break sessions with a Pomodoro timer</li><li>Keeps your tasks in the browser with Local Storage — no account needed</li></ul><h3>What I practised</h3><p>DOM manipulation, timers and intervals in JavaScript, persisting state with Local Storage, and building a clean responsive layout with CSS.</p>",
+      "title": "Souqly",
+      "slug": "souqly",
+      "summary": "A multi-vendor marketplace for Pakistan: shops, buyers, sellers and riders in one app, in English, Urdu and Arabic.",
+      "description": "<p>Souqly brings independent stores into one marketplace: “Every shop, one souq.” Every user starts as a buyer and can switch to seller mode to run their own store.</p><h3>My part</h3><p>Souqly is a team project with Muhammad Umer. I built the project foundation and architecture, authentication and security hardening, catalog, Seller Center, checkout and orders, delivery, billing, and the AI review and assistant. Umer led the visual design, performance pass, Help Center and command palette.</p><h3>How it is built</h3><p>A TypeScript monorepo with a React client, an Express API and a shared package for roles, permissions and validation, so both sides follow the same rules. Data lives in MongoDB and the app is deployed on Vercel.</p><h3>What I practised</h3><p>Structuring a large domain, role-based access, transactions across several stores, and testing with vitest and Playwright.</p>",
       "coverImage": {
-        "url": "/assets/projects/focusflow.jpg",
-        "alt": "FocusFlow task planner with Pomodoro timer (screenshot of the live demo)",
+        "url": "/assets/projects/souqly.jpg",
+        "alt": "Souqly marketplace home page with festival banner and shop categories (screenshot, demo data)",
         "publicId": "",
         "caption": "",
         "resourceType": "image"
       },
       "images": [],
       "techStack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Local Storage"
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Tailwind CSS",
+        "Socket.io"
       ],
-      "githubUrl": "",
-      "liveUrl": "/demos/focusflow/index.html",
-      "category": "Productivity",
-      "level": "Beginner",
+      "githubUrl": "https://github.com/Hassan123advani/souqly",
+      "liveUrl": "https://souqly-pi-ruby.vercel.app",
+      "category": "E-commerce",
+      "level": "Advanced",
       "featured": true,
       "status": "published",
-      "order": 1
+      "order": 1,
+      "features": [
+        "One checkout splits into a separate order for each store",
+        "Seller Center with products, inventory, staff roles, vouchers and analytics",
+        "Rider app with live tracking map and delivery OTP",
+        "Login by OTP with two-factor authentication and session control",
+        "English, Urdu and Arabic, including right-to-left layouts",
+        "Installable as a PWA, with light and dark mode"
+      ]
     },
     {
-      "title": "BudgetWise",
-      "slug": "budgetwise",
-      "summary": "Track income and spending with category filters, monthly summaries and persistent transactions.",
-      "description": "<p>BudgetWise is a personal finance tracker that makes money a little clearer. Record income and expenses, filter by category and see a monthly summary at a glance.</p><h3>What it does</h3><ul><li>Add income and expense transactions with categories</li><li>Filter transactions and see monthly totals and savings</li><li>Visual summary chart of spending</li><li>Transactions persist in the browser</li></ul><h3>What I practised</h3><p>Working with arrays of data, filtering and aggregating values, rendering simple charts with HTML and CSS, and form handling in JavaScript.</p>",
+      "images": [],
+      "githubUrl": "https://github.com/Hassan123advani/hamjamaat",
+      "liveUrl": "https://hamjamaat.vercel.app",
+      "featured": true,
+      "status": "published",
       "coverImage": {
-        "url": "/assets/projects/budgetwise.jpg",
-        "alt": "BudgetWise monthly overview with income, expenses and balance (screenshot of the live demo)",
+        "url": "/assets/projects/hamjamaat.jpg",
+        "alt": "Hamjamaat home page listing BSCS courses by semester (screenshot)",
         "publicId": "",
         "caption": "",
         "resourceType": "image"
       },
-      "images": [],
+      "title": "Hamjamaat",
+      "slug": "hamjamaat",
+      "order": 2,
+      "level": "Advanced",
+      "category": "Education",
+      "summary": "The whole BSCS degree in one place: notes, quizzes, coding labs, an AI tutor and seniors who help juniors.",
       "techStack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Charts"
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Socket.io"
       ],
-      "githubUrl": "",
-      "liveUrl": "/demos/budgetwise/index.html",
-      "category": "Personal finance",
-      "level": "Intermediate",
-      "featured": true,
-      "status": "published",
-      "order": 2
-    },
-    {
-      "title": "CoursePilot",
-      "slug": "coursepilot",
-      "summary": "A practical student planner for assignment deadlines, course progress and recorded grades.",
-      "description": "<p>CoursePilot is a student planner built around a real semester: courses, upcoming deadlines, progress and grades in one place. Add your own courses and make it yours.</p><h3>What it does</h3><ul><li>Add courses and assignments with due dates</li><li>Track semester progress</li><li>Record grades per course</li><li>Everything is stored locally in your browser</li></ul><h3>What I practised</h3><p>Structuring related data, date handling, building reusable UI patterns and keeping a multi-section interface organised.</p>",
-      "coverImage": {
-        "url": "/assets/projects/coursepilot.jpg",
-        "alt": "CoursePilot student workspace with assignment planner and course progress (screenshot of the live demo)",
-        "publicId": "",
-        "caption": "",
-        "resourceType": "image"
-      },
-      "images": [],
-      "techStack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Local Storage"
+      "features": [
+        "26 courses and 95 topics with notes and model answers",
+        "475 quiz questions, each with the reason behind the answer",
+        "40 coding labs checked with test cases",
+        "In-browser compiler for C, C++, Java, Python, SQL and more",
+        "AI tutor that answers in English or Roman Urdu from the course notes",
+        "Mentorship, live sessions, hackathons and group chat"
       ],
-      "githubUrl": "",
-      "liveUrl": "/demos/coursepilot/index.html",
-      "category": "Student tools",
-      "level": "Intermediate",
-      "featured": true,
-      "status": "published",
-      "order": 3
+      "description": "<p>Hamjamaat (ہم جماعت, “classmate”) is a free, open-source study platform for computer science students. It puts a full BSCS degree on one site, so a student can read a topic, test themselves, write code and ask for help without leaving it.</p><h3>How it is built</h3><p>A Next.js front end talks to an Express 5 API with Socket.io and MongoDB. Every note, question and lab is a plain text file in the repository, so anyone can fix a mistake with a pull request. Student code runs in public sandbox services, never on the app’s own server.</p><h3>What I practised</h3><p>Real-time chat, server-marked quizzes, content pipelines, moderation tools and deploying a split front end and API.</p>"
     },
     {
       "title": "AH Clothing Hub",
@@ -442,14 +438,20 @@
       "level": "Advanced",
       "featured": true,
       "status": "published",
-      "order": 5
+      "order": 3
     },
     {
       "title": "GU TECH LMS Portal",
       "slug": "gu-tech-lms-portal",
       "summary": "A full-stack Learning Management System with courses, assignments, timed quizzes, grading and role-based access.",
       "description": "<p>GU TECH LMS is a responsive internal Learning Management System. Authenticated operations run through a server API, PostgreSQL row level security protects the data, and Supabase Storage keeps course materials private.</p><h3>What it does</h3><ul><li>Admin, teacher and student roles with admin-approved student registration</li><li>Courses, modules, lessons and private resources</li><li>Assignments, submissions, grading and CSV gradebook export</li><li>One-attempt timed quizzes scored on the server</li><li>Announcements, marks, classroom chat, complaints and profile management</li><li>Audit records, rate limits and password recovery</li></ul><h3>What I practised</h3><p>Designing a secure full-stack app: React + Vite front end, Node.js/Express API with authorization middleware, Supabase Auth, PostgreSQL migrations and row level security policies.</p>",
-      "coverImage": null,
+      "coverImage": {
+        "url": "/assets/projects/gu-tech-lms-portal.jpg",
+        "alt": "GU TECH LMS student overview with courses and upcoming assignments (screenshot, sample data)",
+        "publicId": "",
+        "caption": "",
+        "resourceType": "image"
+      },
       "images": [],
       "techStack": [
         "React",
@@ -465,7 +467,187 @@
       "level": "Advanced",
       "featured": true,
       "status": "published",
+      "order": 4
+    },
+    {
+      "images": [],
+      "githubUrl": "https://github.com/Hassan123advani/hassanadvani_portfolio",
+      "liveUrl": "https://hassanadvani-portfolio.vercel.app",
+      "featured": false,
+      "status": "published",
+      "coverImage": {
+        "url": "/assets/projects/portfolio-website.jpg",
+        "alt": "Home page of this portfolio (screenshot)",
+        "publicId": "",
+        "caption": "",
+        "resourceType": "image"
+      },
+      "title": "This Portfolio",
+      "slug": "portfolio-website",
+      "order": 5,
+      "level": "Advanced",
+      "category": "Personal site",
+      "summary": "The site you are on: a React front end with its own admin panel, blog editor and contact system.",
+      "techStack": [
+        "React",
+        "Vite",
+        "Node.js",
+        "Express",
+        "Firebase",
+        "Cloudinary"
+      ],
+      "features": [
+        "Private admin panel with roles for editing every page",
+        "Article editor with scheduling, categories and newsletter",
+        "Signed image uploads through Cloudinary",
+        "Light and dark themes, keyboard friendly"
+      ],
+      "description": "<p>This portfolio began as a static page and is now a full-stack app. Projects, certificates and articles are managed from a private admin panel, and the public pages keep working with bundled content if the API is unreachable.</p><h3>What I practised</h3><p>Role-based access with Firebase Auth, content modelling in Firestore, validated APIs with automated tests, and an accessible design system.</p>"
+    },
+    {
+      "title": "BudgetWise",
+      "slug": "budgetwise",
+      "summary": "Track income and spending with category filters, monthly summaries and persistent transactions.",
+      "description": "<p>BudgetWise is a personal finance tracker that makes money a little clearer. Record income and expenses, filter by category and see a monthly summary at a glance.</p><h3>What it does</h3><ul><li>Add income and expense transactions with categories</li><li>Filter transactions and see monthly totals and savings</li><li>Visual summary chart of spending</li><li>Transactions persist in the browser</li></ul><h3>What I practised</h3><p>Working with arrays of data, filtering and aggregating values, rendering simple charts with HTML and CSS, and form handling in JavaScript.</p>",
+      "coverImage": {
+        "url": "/assets/projects/budgetwise.jpg",
+        "alt": "BudgetWise monthly overview with income, expenses and balance (screenshot of the live demo)",
+        "publicId": "",
+        "caption": "",
+        "resourceType": "image"
+      },
+      "images": [],
+      "techStack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Charts"
+      ],
+      "githubUrl": "",
+      "liveUrl": "/demos/budgetwise/index.html",
+      "category": "Personal finance",
+      "level": "Intermediate",
+      "featured": true,
+      "status": "published",
       "order": 6
+    },
+    {
+      "title": "CoursePilot",
+      "slug": "coursepilot",
+      "summary": "A practical student planner for assignment deadlines, course progress and recorded grades.",
+      "description": "<p>CoursePilot is a student planner built around a real semester: courses, upcoming deadlines, progress and grades in one place. Add your own courses and make it yours.</p><h3>What it does</h3><ul><li>Add courses and assignments with due dates</li><li>Track semester progress</li><li>Record grades per course</li><li>Everything is stored locally in your browser</li></ul><h3>What I practised</h3><p>Structuring related data, date handling, building reusable UI patterns and keeping a multi-section interface organised.</p>",
+      "coverImage": {
+        "url": "/assets/projects/coursepilot.jpg",
+        "alt": "CoursePilot student workspace with assignment planner and course progress (screenshot of the live demo)",
+        "publicId": "",
+        "caption": "",
+        "resourceType": "image"
+      },
+      "images": [],
+      "techStack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Local Storage"
+      ],
+      "githubUrl": "",
+      "liveUrl": "/demos/coursepilot/index.html",
+      "category": "Student tools",
+      "level": "Intermediate",
+      "featured": true,
+      "status": "published",
+      "order": 7
+    },
+    {
+      "images": [],
+      "githubUrl": "https://github.com/Hassan123advani/student-task-tracker",
+      "liveUrl": "https://student-task-tracker-murex.vercel.app",
+      "featured": true,
+      "status": "published",
+      "coverImage": {
+        "url": "/assets/projects/student-task-tracker.jpg",
+        "alt": "Student Task Tracker list view with pending tasks and priorities (screenshot, sample data)",
+        "publicId": "",
+        "caption": "",
+        "resourceType": "image"
+      },
+      "title": "Student Task Tracker",
+      "slug": "student-task-tracker",
+      "order": 8,
+      "level": "Intermediate",
+      "category": "Student tools",
+      "summary": "A full-stack task app for university work, with list, drag-and-drop board and calendar views.",
+      "techStack": [
+        "React",
+        "Vite",
+        "Node.js",
+        "Express",
+        "Firebase"
+      ],
+      "features": [
+        "List, board and month calendar views",
+        "Search, filters and sorting by due date or priority",
+        "Undo a delete, copy a task, export to CSV",
+        "Validation in the form and again on the server",
+        "Dark mode and keyboard shortcuts"
+      ],
+      "description": "<p>A CRUD app for keeping track of assignments, quizzes and reading. Each task has a title, description, priority, due date and status, and the dashboard shows what is overdue or due in the next seven days.</p><h3>How it is built</h3><p>A React front end on Vercel calls a REST API on Render, and only the API talks to Firestore. The free API server sleeps when unused, so the first load can take up to a minute.</p><h3>What I practised</h3><p>Designing a REST API with clear error responses, keeping credentials on the server, and testing endpoints with Postman.</p>"
+    },
+    {
+      "images": [],
+      "githubUrl": "https://github.com/Hassan123advani/lab-f-nal",
+      "liveUrl": "",
+      "featured": false,
+      "status": "published",
+      "coverImage": null,
+      "title": "Master Web Workspace",
+      "slug": "master-web-workspace",
+      "order": 9,
+      "level": "Intermediate",
+      "category": "Developer tools",
+      "summary": "A Next.js starter with Google sign-in and ready connectors for MongoDB, Supabase and Firebase.",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "MongoDB",
+        "Supabase",
+        "Firebase"
+      ],
+      "features": [
+        "Google sign-in with protected pages",
+        "Use one database connector without needing the others",
+        "Environment variables validated at startup",
+        "Setup checklist and architecture notes included"
+      ],
+      "description": "<p>A starting point I made so that each new project does not begin with the same setup work. Sign-in, database connectors, email, uploads and base interface components are already in place, and each project turns on only what it needs.</p><h3>What I practised</h3><p>The Next.js App Router, typed configuration and writing documentation that someone else can follow.</p>"
+    },
+    {
+      "title": "FocusFlow",
+      "slug": "focusflow",
+      "summary": "A focused task planner with a working Pomodoro timer, task states and browser storage.",
+      "description": "<p>FocusFlow is a calm, single-page task planner built to make room for deep work. It pairs a simple task list with a working Pomodoro timer so planning and focusing happen in the same place.</p><h3>What it does</h3><ul><li>Add, complete and remove tasks with clear task states</li><li>Run focus and break sessions with a Pomodoro timer</li><li>Keeps your tasks in the browser with Local Storage — no account needed</li></ul><h3>What I practised</h3><p>DOM manipulation, timers and intervals in JavaScript, persisting state with Local Storage, and building a clean responsive layout with CSS.</p>",
+      "coverImage": {
+        "url": "/assets/projects/focusflow.jpg",
+        "alt": "FocusFlow task planner with Pomodoro timer (screenshot of the live demo)",
+        "publicId": "",
+        "caption": "",
+        "resourceType": "image"
+      },
+      "images": [],
+      "techStack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Local Storage"
+      ],
+      "githubUrl": "",
+      "liveUrl": "/demos/focusflow/index.html",
+      "category": "Productivity",
+      "level": "Beginner",
+      "featured": true,
+      "status": "published",
+      "order": 10
     },
     {
       "title": "Periodic Table",
@@ -492,7 +674,7 @@
       "level": "Beginner",
       "featured": false,
       "status": "published",
-      "order": 7
+      "order": 11
     },
     {
       "title": "Simple Calculator",
@@ -520,29 +702,7 @@
       "level": "Beginner",
       "featured": false,
       "status": "published",
-      "order": 8
-    },
-    {
-      "title": "Souqly",
-      "slug": "souqly",
-      "summary": "A full-stack multi-vendor marketplace for independent shops, buyers and sellers.",
-      "description": "<p>Souqly is a production-style multi-vendor marketplace built around the idea of “Every shop, one souq.” It brings independent stores, products and shopping journeys into one responsive marketplace.</p><h3>What it includes</h3><ul><li>Buyer shopping with categories, search, product pages and local cart</li><li>Seller onboarding and a dedicated Seller Center</li><li>Storefronts, inventory, order management and seller tools</li><li>Cash on delivery, order tracking, notifications and account flows</li><li>English, Urdu and Arabic language support</li></ul><h3>What I practised</h3><p>Building a monorepo with React, TypeScript and a server API, structuring a full marketplace domain, implementing authentication and role-based experiences, and preparing the app for Vercel deployment.</p>",
-      "coverImage": null,
-      "images": [],
-      "techStack": [
-        "TypeScript",
-        "React",
-        "Node.js",
-        "Express",
-        "MongoDB"
-      ],
-      "githubUrl": "https://github.com/Hassan123advani/souqly",
-      "liveUrl": "https://souqly-pi-ruby.vercel.app",
-      "category": "E-commerce",
-      "level": "Advanced",
-      "featured": true,
-      "status": "published",
-      "order": 4
+      "order": 12
     }
   ],
   "certificates": [

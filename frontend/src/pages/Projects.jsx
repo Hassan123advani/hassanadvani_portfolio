@@ -33,14 +33,11 @@ export default function Projects() {
 
   return (
     <>
-      <Seo title="Projects" description="Browser-based tools and web projects built by Muhammad Hassan Advani." />
+      <Seo title="Projects" description="Full-stack web apps and browser tools built by Muhammad Hassan Advani." />
       <section className="page-hero">
         <div className="container">
-          <p className="kicker">Work</p>
-          <h1 className="page-title">
-            Projects I’ve <em>built.</em>
-          </h1>
-          <p className="page-lead">Each one is a working tool you can open and use — no sign-up, and your data stays in your browser.</p>
+          <h1 className="page-title">Projects</h1>
+          <p className="page-lead">From full-stack marketplaces to single-page tools. Open one, try it, or read the code.</p>
 
           <div className="project-tools">
             <label className="search-field">

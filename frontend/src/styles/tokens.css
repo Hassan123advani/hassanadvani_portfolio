@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Design tokens — redesign v2 ("violet night").
+   Design tokens v3 ("maroon and navy", taken from the portrait).
    The single source for colours, type, spacing, radius, shadows and
    motion. Components must use these variables, never raw values.
    Dark is the default; light overrides below. See docs/DESIGN-SPEC.md.
@@ -7,38 +7,40 @@
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b0b10;
-  --bg-2: #0f0f15;
-  --surface: #14141b;
-  --surface-2: #1b1b24;
-  --code-bg: #111117;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-2: rgba(255, 255, 255, 0.15);
-  --ink: #f5f5f7;
-  --ink-2: #c9c9d1;
-  --muted: #9b9ba7;
-  --accent: #6d3df5;
-  --accent-2: #8b5cf6;
+  --bg: #10172a;
+  --footer: #0b1020;
+  --field: #571424;
+  --bg-2: #151e35;
+  --surface: #19233d;
+  --surface-2: #223050;
+  --code-bg: #0c1221;
+  --line: rgba(214, 225, 255, 0.13);
+  --line-2: rgba(214, 225, 255, 0.26);
+  --ink: #eef1f8;
+  --ink-2: #c6cee0;
+  --muted: #9ba7c2;
+  --accent: #b23a55;
+  --accent-2: #7f9be0;
   --accent-ink: #ffffff;
-  --accent-text: #b197fc;
-  --accent-soft: rgba(124, 58, 237, 0.14);
-  --accent-line: rgba(139, 92, 246, 0.38);
-  --accent-glow: rgba(124, 58, 237, 0.55);
-  --accent-grad: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
-  --text-grad: linear-gradient(100deg, #c084fc 0%, #a78bfa 45%, #818cf8 100%);
-  --glow-1: rgba(124, 58, 237, 0.35);
-  --glow-2: rgba(79, 70, 229, 0.18);
+  --accent-text: #f4a6b6;
+  --accent-soft: rgba(244, 166, 182, 0.12);
+  --accent-line: rgba(244, 166, 182, 0.4);
+  --accent-glow: transparent;
+  --accent-grad: var(--accent);
+  --text-grad: var(--ink);
+  --glow-1: transparent;
+  --glow-2: transparent;
   --amber: #fbbf24;
   --danger: #ff7a85;
   --danger-soft: rgba(255, 122, 133, 0.12);
   --ok: #6ee7b7;
   --ok-soft: rgba(110, 231, 183, 0.12);
   --warn: #fcd34d;
-  --grid: rgba(255, 255, 255, 0.035);
-  --shadow: 0 30px 70px -35px rgba(0, 0, 0, 0.85);
-  --shadow-sm: 0 8px 24px -12px rgba(0, 0, 0, 0.7);
-  --shadow-accent: 0 12px 32px -12px var(--accent-glow);
-  --glass: rgba(11, 11, 16, 0.72);
+  --grid: transparent;
+  --shadow: 0 18px 40px -24px rgba(3, 7, 20, 0.8);
+  --shadow-sm: 0 6px 16px -10px rgba(3, 7, 20, 0.7);
+  --shadow-accent: none;
+  --glass: rgba(16, 23, 42, 0.94);
   --scrim: rgba(5, 5, 9, 0.88);
   --on-image: #ffffff;
   --paper: #ffffff;
@@ -46,54 +48,57 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f7f7fb;
-  --bg-2: #efeff6;
+  --bg: #fbfcfe;
+  --footer: #131c33;
+  --field: #6b1b2d;
+  --bg-2: #eef2f8;
   --surface: #ffffff;
-  --surface-2: #f1f0f8;
-  --code-bg: #f4f3fa;
-  --line: rgba(17, 17, 34, 0.09);
-  --line-2: rgba(17, 17, 34, 0.18);
-  --ink: #12121c;
-  --ink-2: #353545;
-  --muted: #5d5d6e;
-  --accent: #6d28d9;
-  --accent-2: #7c3aed;
+  --surface-2: #e6ebf4;
+  --code-bg: #eef2f8;
+  --line: rgba(19, 28, 51, 0.13);
+  --line-2: rgba(19, 28, 51, 0.28);
+  --ink: #131c33;
+  --ink-2: #36405a;
+  --muted: #566079;
+  --accent: #7a1f35;
+  --accent-2: #2a4a8c;
   --accent-ink: #ffffff;
-  --accent-text: #5b21b6;
-  --accent-soft: rgba(109, 40, 217, 0.08);
-  --accent-line: rgba(109, 40, 217, 0.3);
-  --accent-glow: rgba(109, 40, 217, 0.35);
-  --accent-grad: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
-  --text-grad: linear-gradient(100deg, #9333ea 0%, #7c3aed 45%, #4f46e5 100%);
-  --glow-1: rgba(139, 92, 246, 0.18);
-  --glow-2: rgba(99, 102, 241, 0.1);
+  --accent-text: #7a1f35;
+  --accent-soft: rgba(122, 31, 53, 0.08);
+  --accent-line: rgba(122, 31, 53, 0.35);
+  --accent-glow: transparent;
+  --accent-grad: var(--accent);
+  --text-grad: var(--ink);
+  --glow-1: transparent;
+  --glow-2: transparent;
   --amber: #a16207;
   --danger: #b4232f;
   --danger-soft: rgba(180, 35, 47, 0.09);
   --ok: #047857;
   --ok-soft: rgba(4, 120, 87, 0.1);
   --warn: #92400e;
-  --grid: rgba(17, 17, 34, 0.045);
-  --shadow: 0 30px 70px -35px rgba(40, 30, 90, 0.3);
-  --shadow-sm: 0 8px 24px -14px rgba(40, 30, 90, 0.3);
-  --shadow-accent: 0 12px 28px -12px var(--accent-glow);
-  --glass: rgba(247, 247, 251, 0.8);
+  --grid: transparent;
+  --shadow: 0 18px 40px -24px rgba(19, 28, 51, 0.35);
+  --shadow-sm: 0 6px 16px -10px rgba(19, 28, 51, 0.3);
+  --shadow-accent: none;
+  --glass: rgba(251, 252, 254, 0.95);
   --scrim: rgba(18, 18, 28, 0.72);
   --on-image: #ffffff;
   --paper: #ffffff;
 }
 
 :root {
-  --font-display: 'Inter Tight', 'Inter', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-display: 'Archivo Variable', 'Archivo', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Archivo Variable', 'Archivo', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   /* type scale */
   --fs-xs: 0.78rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-lg: 1.2rem;
-  --fs-hero: clamp(3.2rem, 7vw, 5.6rem);
+  --fs-hero: clamp(3rem, 11.1vw, 10rem);
+  --wide: 116; /* Archivo width axis for headings */
 
   /* spacing scale */
   --space-1: 4px;
@@ -107,13 +112,13 @@
 
   --container: 1280px;
   --narrow: 740px;
-  --gutter: clamp(20px, 5.5vw, 80px);
-  --radius-lg: 28px;
-  --radius: 18px;
-  --radius-sm: 12px;
-  --radius-xs: 8px;
-  --radius-pill: 999px;
-  --header-h: 88px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --radius-lg: 10px;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-xs: 4px;
+  --radius-pill: 6px;
+  --header-h: 76px;
   --touch: 44px;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -125,6 +130,6 @@
 
 @media (max-width: 760px) {
   :root {
-    --header-h: 68px;
+    --header-h: 64px;
   }
 }

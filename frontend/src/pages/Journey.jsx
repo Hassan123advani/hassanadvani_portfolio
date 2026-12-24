@@ -12,9 +12,8 @@ export default function Journey() {
       <Seo title="Journey" description={`Education and experience of ${profile.name}.`} />
       <section className="page-hero">
         <div className="container">
-          <p className="kicker">Journey</p>
           <h1 className="page-title">
-            How I got <em>here.</em>
+            How I got here.
           </h1>
           <p className="page-lead">The steps that brought me to computer science, and where I’m heading next.</p>
         </div>
@@ -22,14 +21,14 @@ export default function Journey() {
 
       <section className="section section--flush">
         <div className="container two-col">
-          <SectionHeading kicker="Education" title="Where I’ve studied" />
+          <SectionHeading title="Where I’ve studied" />
           <EducationTimeline education={profile.education} />
         </div>
       </section>
 
       <section className="section section--tint">
         <div className="container two-col">
-          <SectionHeading kicker="Experience" title="Work & roles" />
+          <SectionHeading title="Work & roles" />
           <ExperienceList experience={profile.experience} />
         </div>
       </section>

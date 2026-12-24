@@ -5,6 +5,8 @@ import { HelmetProvider } from 'react-helmet-async';
 import App from './App.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import { SiteProvider } from './context/SiteContext.jsx';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';

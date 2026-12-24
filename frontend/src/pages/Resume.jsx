@@ -23,7 +23,6 @@ export default function Resume() {
       <section className="page-hero">
         <div className="container resume-head">
           <div>
-            <p className="kicker">Resume</p>
             <h1 className="page-title">{profile.name}</h1>
             <p className="page-lead">{ROLES.join(' | ')}</p>
           </div>
@@ -129,7 +128,7 @@ export default function Resume() {
                   ))}
                 </ul>
                 <Link to="/certificates" className="link-arrow">
-                  View certificates <Icon name="arrowRight" size={15} />
+                  View certificates
                 </Link>
               </Reveal>
             )}
